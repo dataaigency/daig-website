@@ -1,0 +1,168 @@
+export const meta = {
+  title: 'How to stop a surprise BigQuery bill: two gates, and one alarm that only watches',
+  date: '2026-11-30',
+  tags: ['bigquery', 'cost control', 'gcp'],
+  lang: 'en',
+  summary: 'BigQuery on-demand has no price floor, and almost no ceiling either. A per-query byte cap and a daily quota stop a bad query before it costs anything. A budget alert only tells you afterwards. Here is what each one does, in euros.',
+}
+
+import { QueryGuardrailGates } from '../../components/flows/blog/BlogFlows'
+
+I like BigQuery's on-demand pricing for small teams, and I have said so
+[more than once](/work/2026-09-fabric-vs-bigquery). You pay for the bytes a
+query scans. A quiet month costs close to nothing. There is no floor.
+
+The part people skip is that there is barely a ceiling either. One
+`SELECT *` on the wrong table, or a dashboard that refreshes every five
+minutes against an unpartitioned events table, and the meter just keeps
+counting. Nothing in a default project slows it down in any way you would
+notice.
+
+So before anyone on your team writes a second query, set three things. Two
+of them are gates. One is an alarm. Mixing them up is how the surprise
+invoice happens.
+
+## How big can a surprise BigQuery bill actually get?
+
+Bigger than most small teams assume, because the built-in limit is sized for
+enterprises.
+
+On-demand queries in the EU multi-region list at $6.25 per TiB, which is
+about €5.70. In Belgium (`europe-west1`) and the Netherlands
+(`europe-west4`) it is $7.50, about €6.85. Google publishes these in dollars
+on [its BigQuery pricing page](https://cloud.google.com/bigquery/pricing),
+checked 30 November 2026; I converted at the ECB reference rate of 1.0957
+dollars per euro (27 November 2026). If your billing account pays in euros,
+the exact figure is on Google's
+[SKU list in EUR](https://cloud.google.com/skus/?currency=EUR&filter=BigQuery).
+The first TiB each month is free.
+
+Now the limit. Google's
+[quotas page](https://cloud.google.com/bigquery/quotas) puts the default
+query usage per day at 200 TiB per project, with no per-user limit at all.
+Two hundred TiB in the EU multi-region is roughly €1,140. In a single day.
+In the Netherlands region it is about €1,370.
+
+For a team whose normal month is a few TiB, that default is not a guardrail.
+It is a cliff with a nice view.
+
+## What actually stops a query before it costs money?
+
+Two settings do, and both act before the query runs. That timing is the
+whole point: a query refused at the gate is not billed.
+
+<QueryGuardrailGates />
+
+**Gate one: maximum bytes billed, per query.** BigQuery estimates how many
+bytes a query will read before it starts. If you set a maximum and the
+estimate is over it, the query fails without incurring a charge
+([Google's cost control guide](https://cloud.google.com/bigquery/docs/best-practices-costs)).
+You can set it in the console under the query settings, in the API, or once
+for a whole dbt project: the dbt BigQuery profile takes a
+`maximum_bytes_billed` value, and any model that would scan more than that
+fails instead of running
+([dbt's BigQuery connection docs](https://docs.getdbt.com/docs/cloud/connect-data-platform/connect-bigquery)).
+
+One honest wrinkle. On clustered tables the estimate is an upper bound, so
+a query can be refused even though it would have come in under the cap. Leave
+some headroom rather than setting the cap to the byte.
+
+**Gate two: a custom daily quota.** This is the one that turns "anything up
+to 200 TiB" into a number you chose. There are two levels, and you want
+both ([Google's custom quota docs](https://cloud.google.com/bigquery/docs/custom-quotas)):
+
+- **Per project, per day.** The total for everyone combined.
+- **Per user, per day.** Applied separately to each person and each service
+  account, so one runaway notebook cannot spend the whole team's day.
+
+You set them under IAM and Admin, then Quotas and System Limits, filtered to
+the BigQuery API. The check happens before the query runs: with 10 TiB left,
+an 11 TiB query is refused, not half-run.
+
+## What does a sensible quota look like for a small team?
+
+Start from your heaviest honest day, not from the default, and round up.
+
+Say the project quota is 1 TiB a day in the EU multi-region. The worst
+possible day now costs about €5.70. The worst possible month, every single
+day maxed out, is 30 TiB: 29 billable after the free one, so about €165.
+That is your ceiling. It was roughly €1,140 a day an hour ago.
+
+Then give each person a slice of that, so the first bad query of the morning
+does not lock out everyone else.
+
+Three things to know before you rely on it:
+
+1. **The reset is at midnight Pacific Time.** For most of the year that is
+   around nine in the morning Central European Time. A quota spent at 16:00
+   stays spent until the next working morning.
+2. **Service accounts count as users.** Your nightly load runs as one. If it
+   shares a project with ad hoc analysis, an analyst can exhaust the quota
+   in the afternoon and the pipeline fails overnight. I would put scheduled
+   pipelines and human exploration in separate projects, each with its own
+   quota. It is also just tidier.
+3. **It only covers on-demand queries.** The quota does not apply to slot
+   reservations, and it says nothing about storage or streaming. Google also
+   describes the limits as approximate, not a to-the-byte cap.
+
+## Why is a budget alert not enough?
+
+Because it is an alarm, not a gate. It sits after the bill.
+
+A Cloud Billing budget sends an email when spend crosses the thresholds you
+set. It does not cap anything, a point
+[Google's own docs](https://cloud.google.com/billing/docs/how-to/budgets)
+make plainly, and it works from estimated billing data that can lag
+by hours. A query that scans 50 TiB finishes in minutes. The email arrives
+after lunch.
+
+Google did add a way to make a budget bite in 2026:
+[spend cap budgets](https://cloud.google.com/billing/docs/how-to/budgets-spend-caps),
+which pause a service once the budget is reached. They cover a short list of
+services, and in the write-ups I could find from this autumn, BigQuery was
+not on it. Check the list before you count on it.
+
+You should still set a budget. Set it low, at a number that would make you
+look up, and send it to a person who will actually read it. It catches the
+things the gates do not see: storage creeping up, a new service someone
+switched on, the slow drift. Just do not mistake it for protection against
+the one bad query.
+
+## Is there a guardrail for the table itself?
+
+Yes, and it is the cheapest one. On a partitioned table, turn on
+`require_partition_filter`. From then on, any query that does not filter on
+the partition column fails with an error instead of scanning the entire
+history
+([Google's partitioned tables docs](https://cloud.google.com/bigquery/docs/querying-partitioned-tables)).
+It also applies to views built on that table.
+
+That one setting kills the most common expensive mistake there is: someone
+exploring the big events table without a date range. And a dry run, which
+costs nothing, tells anyone what a query would scan before they press the
+button.
+
+## What should you set on day one?
+
+In this order, about twenty minutes in total:
+
+1. A project quota and a per-user quota, sized from a real day.
+2. `maximum_bytes_billed` in your dbt profile and as a habit in the console.
+3. `require_partition_filter` on every large partitioned table.
+4. A budget alert, low, sent to a human.
+5. Pipelines and people in separate projects.
+
+None of this makes queries cheaper. It makes the worst case small and known,
+which is what lets a small team stay on pay-per-query and keep the cheap
+quiet months. Making the queries themselves cheaper is modelling work:
+partitioning, clustering, and not rebuilding the same table six times a day.
+That is the part I do in
+[automation and DataOps engagements](/services/automation-dataops), and it is
+the same reason I argue most small companies should
+[start with a warehouse, not a lakehouse](/work/2026-08-warehouse-or-lakehouse).
+
+Bring me your last BigQuery invoice and I will tell you which of these gates
+would have caught it. Ask any question you like in the free 30 minutes; you
+leave with an answer or a clear next step.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6)

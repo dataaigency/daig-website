@@ -767,3 +767,56 @@ export function LiteracyTrail() {
     </FlowPanel>
   )
 }
+
+/** Where BigQuery's cost controls sit relative to the money: the per-query
+ *  cap and the daily quota are gates a query has to pass before it runs, so
+ *  a refusal costs nothing. The budget alert sits after the bill and only
+ *  reports on it. */
+export function QueryGuardrailGates() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const edges = [
+    { id: 'qg-e0', x1: 130, x2: 198, label: 'estimate' },
+    { id: 'qg-e1', x1: 360, x2: 428, label: 'under cap' },
+    { id: 'qg-e2', x1: 590, x2: 658, label: 'in quota' },
+    { id: 'qg-e3', x1: 780, x2: 848, label: 'the bill' },
+  ]
+  return (
+    <FlowPanel
+      caption="A BigQuery query passes two gates before it costs anything: a per-query cap on bytes billed and a daily quota per user and per project. A query refused at either gate is not charged. The budget alert sits after the bill: it tells you what was spent, hours later, and stops nothing."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1020 200" role="img" aria-label="A query flows left to right through two gates before it runs. The first gate is the maximum bytes billed setting, checked per query: a query estimated over the cap fails with no charge. The second gate is the daily custom quota, per user and per project: once the quota is spent, queries are blocked until the daily reset. A query that passes both gates runs and is billed. Only after that does the budget alert fire, by email and hours later, and it warns without stopping anything." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="qg-arrow" />
+
+        <text x={200} y={26} fontSize={11} letterSpacing={2} fill={FK.SUB} fontFamily="var(--font-mono)">BEFORE THE QUERY RUNS</text>
+        <text x={1000} y={26} fontSize={11} letterSpacing={2} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="end">AFTER THE SPEND</text>
+
+        {edges.map((e) => (
+          <g key={e.id}>
+            <path id={e.id} d={`M ${e.x1} 91 L ${e.x2} 91`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#qg-arrow)" />
+            <EdgeLabel x={(e.x1 + e.x2) / 2} y={80} text={e.label} />
+          </g>
+        ))}
+
+        <FNode x={20} y={64} w={110} h={54} label="Query" sub="on-demand" />
+        <FNode x={200} y={64} w={160} h={54} label="Max bytes billed" sub="cap per query" />
+        <FNode x={430} y={64} w={160} h={54} label="Daily quota" sub="per user, per project" />
+        <FNode x={660} y={64} w={120} h={54} label="Query runs" sub="bytes billed" stroke={FK.FLASH} />
+        <FNode x={850} y={64} w={150} h={54} label="Budget alert" sub="email, hours later" stroke={FK.AMBER} />
+
+        {drop(280, 118, 146)}
+        {amberTag(280, 150, 'fails, no charge')}
+        {drop(510, 118, 146)}
+        {amberTag(510, 150, 'blocked until reset')}
+        {drop(925, 118, 146)}
+        {amberTag(925, 150, 'warns, stops nothing')}
+
+        <Dot path="qg-e0" dur={1.2} begin={0} />
+        <Dot path="qg-e1" dur={1.2} begin={0.5} />
+        <Dot path="qg-e2" dur={1.2} begin={1} />
+        <Dot path="qg-e3" dur={1.2} begin={1.5} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
