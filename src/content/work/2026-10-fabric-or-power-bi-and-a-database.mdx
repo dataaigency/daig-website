@@ -34,17 +34,18 @@ stage before all that. It is a perfectly respectable place to live.
 ## What does it cost, compared with Fabric?
 
 The database is the small part. The smallest burstable PostgreSQL server in
-West Europe lists at roughly €13 a month on third-party price trackers, a dollar list
-price converted at the 1.1664 ECB reference rate of 25 August 2026
+West Europe lists at roughly €13 to €14 a month on third-party price trackers,
+a dollar list price converted at the ECB reference rate of 1.0957 on 27
+November 2026
 ([Bytebase's Azure price table](https://www.bytebase.com/dbcost/azure-flexible/instance/B1ms.md)).
 That is only the entry tier, and I could not check Microsoft's own euro page
 when writing, so open the Azure pricing page, pick West Europe and
 euros, and read today's number before you plan around it.
 
-The seats are the real line. Power BI Pro runs about €13 per user per month in
-Europe, based on Microsoft's 14 dollar list price after the April 2025
-increase ([Toucan Toco's European breakdown](https://www.toucantoco.com/en/blog/power-bi-pricing)).
-Twenty readers is about €260 a month.
+The seats are the real line. Power BI Pro lists at €12.10 per user per month
+in the euro area, paid yearly and before VAT
+([Microsoft's own pricing page](https://www.microsoft.com/en-ie/power-platform/products/power-bi/pricing)).
+Twenty readers is about €242 a month.
 
 Now compare. A pay as you go Fabric F2 left on around the clock is about €278
 a month, around €165 on a one year reservation, and on every capacity below F64
@@ -66,9 +67,9 @@ enough. It stops being enough with event level data, such as every click or
 every sensor reading, which grows quickly. If your reports are heading there,
 that is a real reason to look at something built for volume.
 
-## Tripwire two: you need fresher data than eight refreshes a day
+## Tripwire two: do you need fresher data than eight refreshes a day?
 
-On Pro, a model can refresh on a schedule up to eight times a day. Premium Per
+Only if someone acts on it that fast. On Pro, a model can refresh on a schedule up to eight times a day. Premium Per
 User and capacities allow 48
 ([Microsoft community answers confirm the Pro limit](https://community.fabric.microsoft.com/t5/Service/Limit-Refresh-Power-BI-Semantic-Model-Using-Power-Automate/m-p/4741699)).
 
@@ -78,9 +79,10 @@ whether anyone actually acts on data that fresh. In my experience most "we need
 real time" requests turn out to mean "we need it by 9am", which one night
 refresh handles for free.
 
-## Tripwire three: nobody owns the sources
+## Tripwire three: does anybody own the sources?
 
-This is the one that has nothing to do with software limits, and it is the most
+If the honest answer is no, this is the tripwire that matters most. It is the
+one that has nothing to do with software limits, and it is the most
 common reason I tell teams to start building structure.
 
 When your numbers come from nine places and three of them are spreadsheets
@@ -119,6 +121,7 @@ If none of them has tripped, spend your money on something else. If one has,
 Fabric starts to make sense, and the sizing advice in the
 [Fabric or BigQuery comparison](/work/2026-09-fabric-vs-bigquery) applies.
 
-Not sure which side of the line you are on? Book a free intake call. Ask any
+Not sure which side of the line you are on?
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6) Ask any
 question, and you will leave with an answer or a clear next step from the free
 30 minutes.
