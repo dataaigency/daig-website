@@ -820,3 +820,48 @@ export function SimpleStackTripwires() {
     </FlowPanel>
   )
 }
+
+/** Article 50(2): an AI step that keeps the meaning is standard editing; one that changes it must mark its output. */
+export function EditOrGenerateGate() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  return (
+    <FlowPanel
+      caption="The marking duty sorts AI steps by what they do to meaning. A faithful translation or a grammar fix is standard editing and needs no mark. A summary, a rewrite or a fresh draft is new content and has to carry one. A translation that drifts from the source falls into the second lane."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1020 360" role="img" aria-label="Text written by people enters an AI step, which forks. The upper lane, keeps the meaning, covers translating, spellchecking and grammar fixes, and ends in a green node: no mark needed, standard editing. The lower amber lane, changes the meaning, covers summarising, rewriting and drafting, and ends in an amber node: mark the output, machine-readable, every system. A dashed amber arrow drops from the upper lane to the lower one, tagged translation drifts. A note below says public-interest text has its own visible label rule in Article 50(4)." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="eg-arrow" />
+
+        <path id="eg-e1" d="M 160 180 L 208 180" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#eg-arrow)" />
+        <path id="eg-up" d="M 380 180 C 415 180, 415 90, 448 90" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#eg-arrow)" />
+        <path id="eg-down" d="M 380 180 C 415 180, 415 270, 448 270" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#eg-arrow)" />
+        <path id="eg-ok" d="M 690 90 L 778 90" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#eg-arrow)" />
+        <path id="eg-mark" d="M 690 270 L 778 270" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#eg-arrow)" />
+        <path id="eg-drift" d="M 570 120 L 570 238" fill="none" stroke={FK.AMBER} strokeWidth={1.5} strokeDasharray="3 4" markerEnd="url(#eg-arrow)" />
+
+        <FNode x={20} y={153} w={140} h={54} label="Your text" sub="written by people" />
+        <FNode x={210} y={153} w={170} h={54} label="The AI step" sub="what does it do?" />
+        <FNode x={450} y={60} w={240} h={60} label="Keeps the meaning" sub="translate · spellcheck · grammar" />
+        <FNode x={450} y={240} w={240} h={60} label="Changes the meaning" sub="summarise · rewrite · draft" stroke={FK.AMBER} />
+        <FNode x={780} y={60} w={220} h={60} label="No mark needed" sub="standard editing" stroke={FK.FLASH} />
+        <FNode x={780} y={240} w={220} h={60} label="Mark the output" sub="machine-readable, every system" stroke={FK.AMBER} />
+
+        <EdgeLabel x={184} y={170} text="into" />
+        <EdgeLabel x={415} y={78} text="faithful" />
+        <EdgeLabel x={415} y={292} text="new text" />
+        <EdgeLabel x={735} y={80} text="exempt" />
+        <EdgeLabel x={735} y={260} text="applies" />
+        {amberTag(586, 184, 'translation drifts', 'start')}
+
+        <text x={20} y={342} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)">PUBLIC-INTEREST TEXT HAS ITS OWN VISIBLE LABEL RULE: ARTICLE 50(4)</text>
+
+        <Dot path="eg-e1" dur={1.2} begin={0} />
+        <Dot path="eg-up" dur={1.4} begin={0.9} />
+        <Dot path="eg-ok" dur={1.2} begin={2} />
+        <Dot path="eg-down" dur={1.4} begin={1.4} color={FK.AMBER} />
+        <Dot path="eg-mark" dur={1.2} begin={2.5} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}

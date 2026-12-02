@@ -1,0 +1,161 @@
+export const meta = {
+  title: 'Do AI translations and summaries need an AI Act mark? Where Article 50 draws the line',
+  date: '2026-12-02',
+  tags: ['eu ai act', 'compliance', 'governance'],
+  lang: 'en',
+  summary: 'The Article 50 marking grace period ended on 2 December 2026. A faithful AI translation is standard editing and needs no mark. A summary or a rewrite does. Here is how to sort your own AI features.',
+}
+
+import { EditOrGenerateGate } from '../../components/flows/blog/BlogFlows'
+
+Today the last grace period in Article 50 of the EU AI Act runs out. From 2
+December 2026, every generative AI system on the EU market has to mark its
+output in a machine-readable way, including the ones that were live before
+August
+([technology.org](https://www.technology.org/2026/12/01/eu-ai-act-article-50-watermark-deadline-december-2/)).
+I covered the deadline itself in
+[an earlier post](/work/2026-09-article-50-marking-deadline). This one
+answers the question that follows for any multilingual team: we only use AI
+to translate our content into five languages, or to tidy it up. Is that
+"AI-generated"? Do we have to mark it?
+
+Short answer: a faithful translation, no. A summary or a rewrite, yes. The
+line between them is the useful part.
+
+## What does the marking duty actually cover?
+
+Article 50(2) says providers of AI systems that generate synthetic text,
+audio, image or video must make sure the output is marked in a
+machine-readable format and detectable as artificially generated. The same
+paragraph carries its own exception. The duty does not apply where the system
+performs an assistive function for standard editing, or does not
+substantially alter the input data or its meaning
+([Article 50](https://artificialintelligenceact.eu/article/50/)).
+
+So the law does not ask "did AI touch this?". It asks what the AI did to
+the content. Polishing something a person wrote is one thing. Producing
+something new is another.
+
+<EditOrGenerateGate />
+
+## Is an AI translation "AI-generated" under Article 50?
+
+For the marking duty, no, as long as it is faithful. This is the part that
+changed, and a lot of advice online still reflects the old version.
+
+The Commission published draft guidelines on Article 50 on 8 May 2026. That
+draft listed AI translations and summaries of text as examples of changes
+that need a mark. The final guidelines, adopted on 20 July 2026, reversed
+the translation half. AI translations of text moved into the standard
+editing examples, next to grammar correction, spellchecking and minor
+stylistic polishing
+([Bird & Bird](https://www.twobirds.com/en/insights/2026/european-commission-adopts-final-guidelines-on-ai-act-article-50-transparency-obligations-first-impr),
+[Faegre Drinker](https://www.faegredrinker.com/en/insights/publications/2026/7/eu-ai-act-commission-confirms-transparency-code-of-practice-as-adequate-and-publishes-final-version-of-its-guidelines-on-transparency-obligations)).
+
+For anyone selling in Belgium, the Netherlands, France, Germany, Spain and
+Portugal at once, that is a real relief. Machine translation of your own
+product pages, help articles and emails does not turn them into synthetic
+content that needs a watermark.
+
+The condition is in the word faithful. The exemption holds when the
+translation does not change the meaning of the source
+([Locize](https://www.locize.com/blog/ai-act-article-50)). A prompt that
+says "translate this into German" sits inside it. A prompt that says
+"translate this into German, make it shorter and punchier, and add a
+paragraph about our Berlin office" has stopped being a translation.
+
+## Do AI summaries and rewrites need a mark?
+
+Yes. The final guidelines kept summaries on the marking side, together with
+substantive rewrites and paraphrasing that shifts meaning
+([Bird & Bird](https://www.twobirds.com/en/insights/2026/european-commission-adopts-final-guidelines-on-ai-act-article-50-transparency-obligations-first-impr)).
+The logic is consistent. A summary decides what matters and what gets left
+out. That is a new piece of content, even when every fact in it came from a
+human document.
+
+In practice, sort your AI features into two lanes:
+
+- **Keeps the meaning:** translation, spellcheck, grammar fixes, light
+  polish. Standard editing. No mark needed.
+- **Changes the meaning:** summaries of tickets, calls or documents,
+  rewrites in a new tone or length, drafted replies, generated product
+  descriptions. Marking applies.
+
+Most products with AI features end up with something in each lane. The
+meeting summary, the "draft a reply" button and the auto-generated report
+commentary all sit in the second one.
+
+## Who has to add the mark: you or your vendor?
+
+The duty sits with the provider of the AI system. If you only use a tool
+such as a translation service or a chat assistant, that is the vendor. If
+you built the summary feature into your own product on top of someone
+else's model, you are likely the provider of that system, and the duty is
+yours
+([Bird & Bird](https://www.twobirds.com/en/insights/2026/taking-the-eu-ai-act-to-practice-how-wrapping-a-thirdparty-model-can-trigger-the-output-marking-and)).
+
+The model vendors help, up to a point. Anthropic, for example, embeds a
+watermark in text from its supported models. Its own help page is honest
+about the limits: the mark may not be detectable when the text has been
+heavily edited, paraphrased, translated or mixed into other writing, or
+when the passage is very short
+([Claude Help Center](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content)).
+
+That creates a trap for multilingual teams. Generate a summary in English
+with a model that marks its output, run it through a translation step, and
+the translated summary may reach your customer with no detectable mark. The
+translation step is exempt on its own. The summary underneath it was never
+exempt. I have not found guidance that settles who answers for the lost
+mark in that chain, so the safe design is simple: generate in the target
+language directly, or log what was generated and where it went.
+
+## Does a visible "written by AI" label come into it?
+
+That is a different duty with a different test, and the editing exemption
+does not carry over. Article 50(4) asks deployers to disclose AI-generated
+or AI-manipulated text that is published to inform the public on matters of
+public interest. It has no standard editing carve-out
+([MQM Council](https://www.themqm.org/news/eu-ai-act-article-50-labelling-translated-content/)).
+What takes text out of scope there is human review or editorial control,
+with a person or company holding editorial responsibility for the
+publication.
+
+For most company content this is manageable. A product page is rarely a
+matter of public interest. If you do publish that kind of text, for example
+safety information or a sustainability report, have a named person review
+the AI-assisted version before it goes out, in every language, and keep a
+record that they did. This duty has applied since 2 August 2026. Today's
+date changed nothing about it.
+
+## How sure is all this?
+
+Reasonably, with one caveat. The guidelines are not binding law. Only the
+Court of Justice of the EU can give a final reading of the Act. National
+market surveillance authorities are expected to follow the guidelines in
+practice, which makes them the best map available
+([Bird & Bird](https://www.twobirds.com/en/insights/2026/european-commission-adopts-final-guidelines-on-ai-act-article-50-transparency-obligations-first-impr)).
+Everything above rests on the law firm readings I link, not on a
+paragraph by paragraph quote of the Commission's own text. Fines for breaching
+Article 50 go up to €15 million or 3 percent of worldwide annual turnover,
+so check the guidelines themselves before you make a final call on a
+borderline feature.
+
+## What should you do this week?
+
+Make one list. Every place your product or your team uses AI on text, with
+one column: does this step keep the meaning, or change it? Translation and
+grammar go left. Summaries, rewrites and drafts go right. For everything on
+the right, write down which model produces it, whether that model marks its
+output, and what your own code does to the text afterwards.
+
+That list is an afternoon of work, and it is the same inventory that sits
+under every other AI Act question you will get, from
+[the deadlines that moved](/work/2026-08-ai-act-deadlines-moved) to AI
+literacy.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6)
+Ask me anything about which of your AI features need a mark and which are
+just editing. You will leave the 30 minutes with an answer or a clear next
+step. If the list turns out longer than expected,
+[the AI governance & LLMOps page](/services/ai-governance-llmops) shows what
+the proper version of this work looks like.
