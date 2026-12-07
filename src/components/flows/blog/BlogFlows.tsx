@@ -668,6 +668,214 @@ export function AgentIncidentFork() {
   )
 }
 
+/** The tide table is fitted once from stable inputs and published as one
+ *  agreed edition. A KPI left to each team is recomputed from raw rows with
+ *  each team's own rules. Same reading, two kinds of trust. */
+export function TideTableVsKpi() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  return (
+    <FlowPanel
+      caption="The tide table is fitted once from years of gauge records, published as one edition, and read by everyone. A KPI nobody has published gets recomputed from raw rows by each team with its own rules, so one question returns several answers."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1040 340" role="img" aria-label="Two rows. Top row, the tide table: years of gauge records and the moon and sun are fitted once into constants, published as one dated annual edition, and the skipper, the harbour and the surfer all read the same high water time. Bottom row, an unpublished KPI: raw orders are recomputed by the sales team, the finance team and an AI agent, each with its own rule for revenue, producing three different numbers." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="tt-arrow" />
+
+        {/* top row: tide table */}
+        <text x={15} y={22} fontSize={11} letterSpacing={2} fill={FK.SUB} fontFamily="var(--font-mono)">TIDE TABLE</text>
+        <FNode x={15} y={40} w={170} h={56} label="Gauge records" sub="years of readings" />
+        <path id="tt-a" d="M 185 68 L 243 68" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <EdgeLabel x={214} y={52} text="fit once" />
+        <FNode x={245} y={40} w={170} h={56} label="Constants" sub="moon and sun cycles" />
+        <path id="tt-b" d="M 415 68 L 473 68" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <EdgeLabel x={444} y={52} text="compute" />
+        <FNode x={475} y={40} w={190} h={56} label="Published edition" sub="dated, one for all" stroke={FK.FLASH} />
+        <path id="tt-c" d="M 665 68 C 700 68, 700 68, 733 68" fill="none" stroke={FK.FLASH} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <EdgeLabel x={699} y={52} text="read" />
+        <FNode x={735} y={40} w={290} h={56} label="Skipper, harbour, surfer" sub="same high water time" stroke={FK.FLASH} />
+
+        <line x1={15} y1={150} x2={1025} y2={150} stroke={FK.NODE_STROKE} strokeWidth={1.2} strokeDasharray="4 5" />
+
+        {/* bottom row: unpublished KPI */}
+        <text x={15} y={176} fontSize={11} letterSpacing={2} fill={FK.SUB} fontFamily="var(--font-mono)">UNPUBLISHED KPI</text>
+        <FNode x={15} y={228} w={170} h={56} label="Raw orders" sub="rows, no agreed rule" />
+        <path id="tt-d" d="M 185 256 C 220 256, 215 200, 245 200" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <path id="tt-e" d="M 185 256 L 243 256" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <path id="tt-f" d="M 185 256 C 220 256, 215 312, 245 312" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <FNode x={245} y={184} w={190} h={32} label="Sales rule" stroke={FK.AMBER} />
+        <FNode x={245} y={240} w={190} h={32} label="Finance rule" stroke={FK.AMBER} />
+        <FNode x={245} y={296} w={190} h={32} label="AI agent's guess" stroke={FK.AMBER} />
+        <path id="tt-g" d="M 435 200 L 563 200" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <path id="tt-h" d="M 435 256 L 563 256" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <path id="tt-i" d="M 435 312 L 563 312" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#tt-arrow)" />
+        <FNode x={565} y={184} w={170} h={32} label="Revenue, number one" stroke={FK.AMBER} />
+        <FNode x={565} y={240} w={170} h={32} label="Revenue, number two" stroke={FK.AMBER} />
+        <FNode x={565} y={296} w={170} h={32} label="Revenue, number three" stroke={FK.AMBER} />
+        {amberTag(775, 262, 'three answers, one question', 'start')}
+
+        <Dot path="tt-a" dur={1.2} begin={0} />
+        <Dot path="tt-b" dur={1.2} begin={1} />
+        <Dot path="tt-c" dur={1.2} begin={2} />
+        <Dot path="tt-d" dur={1.2} begin={0.3} color={FK.AMBER} />
+        <Dot path="tt-e" dur={1.2} begin={0.6} color={FK.AMBER} />
+        <Dot path="tt-f" dur={1.2} begin={0.9} color={FK.AMBER} />
+        <Dot path="tt-g" dur={1.4} begin={1.8} color={FK.AMBER} />
+        <Dot path="tt-h" dur={1.4} begin={2.1} color={FK.AMBER} />
+        <Dot path="tt-i" dur={1.4} begin={2.4} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
+
+/** The Article 4 paper trail: from "which AI tools are in use" to a dated
+ *  record. Each step has the gap that usually breaks it; the last node is the
+ *  one an authority can actually be shown. */
+export function LiteracyTrail() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const nodes = [
+    { x: 10, label: 'AI tools in use', sub: 'the real list', flag: 'shadow use' },
+    { x: 222, label: 'Who touches them', sub: 'staff and contractors', flag: 'contractors forgotten' },
+    { x: 434, label: 'What each role needs', sub: 'sales is not finance', flag: 'one course for all' },
+    { x: 646, label: 'A measure is taken', sub: 'session, guide, rule', flag: 'nothing scheduled' },
+  ]
+  const w = 170
+  return (
+    <FlowPanel
+      caption="Article 4 in practice is a short chain: know which AI tools are in use, who touches them, what each role needs, then take a measure and write it down. Each step has a gap that usually breaks it, and the dated record at the end is the part you can show an authority."
+      minWidth={780}
+    >
+      <svg ref={ref} viewBox="0 0 1040 175" role="img" aria-label="A chain of five steps: AI tools in use, who touches them, what each role needs, a measure is taken, and a dated record. Each of the first four steps is flagged with the gap that usually breaks it: shadow use, contractors forgotten, one course for everyone, nothing scheduled. The last step, the dated record, is the evidence you can show." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="lt-arrow" />
+        {[0, 1, 2, 3].map((i) => (
+          <path key={i} id={`lt-e${i}`} d={`M ${10 + i * 212 + w} 56 L ${10 + (i + 1) * 212 - 2} 56`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#lt-arrow)" />
+        ))}
+        {nodes.map((n) => (
+          <g key={n.label}>
+            <FNode x={n.x} y={32} w={w} h={48} label={n.label} sub={n.sub} />
+            {drop(n.x + w / 2, 80, 108)}
+            {amberTag(n.x + w / 2, 112, n.flag)}
+          </g>
+        ))}
+        <FNode x={858} y={32} w={w} h={48} label="A dated record" sub="who, what, when" stroke={FK.FLASH} />
+        <Dot path="lt-e0" dur={1.3} begin={0} />
+        <Dot path="lt-e1" dur={1.3} begin={0.5} />
+        <Dot path="lt-e2" dur={1.3} begin={1} />
+        <Dot path="lt-e3" dur={1.3} begin={1.5} />
+      </svg>
+    </FlowPanel>
+  )
+}
+
+/** The simple stack and its tripwires. Apps feed one database, Power BI reads
+ *  it, readers pay a seat each. Three limits are the honest signals to move to
+ *  Fabric; until one trips, Fabric only adds a bill. */
+export function SimpleStackTripwires() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const trips = [
+    { y: 168, label: 'Model over 1 GB' },
+    { y: 222, label: 'Refresh over 8 times a day' },
+    { y: 276, label: 'Sources nobody owns' },
+  ]
+  return (
+    <FlowPanel
+      caption="For a small team the plain stack is one database and Power BI Pro. Fabric earns its bill only when a tripwire trips: a model past 1 GB, refreshes past eight a day, or sources nobody owns."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1020 330" role="img" aria-label="A left to right chain: business apps feed one database, Power BI Pro reads it, and readers each hold a Pro seat. Below Power BI, three amber tripwires hang off the chain: a model over 1 GB, refreshes over 8 times a day, and sources nobody owns. Any of them leads to the final green node: now Fabric earns its bill." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="st-arrow" />
+
+        <path id="st-e1" d="M 170 66 L 213 66" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#st-arrow)" />
+        <path id="st-e2" d="M 385 66 L 433 66" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#st-arrow)" />
+        <path id="st-e3" d="M 615 66 L 663 66" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#st-arrow)" />
+        <FNode x={20} y={39} w={150} h={54} label="Business apps" sub="CRM, shop, finance" />
+        <FNode x={215} y={39} w={170} h={54} label="One database" sub="Postgres or SQL" />
+        <FNode x={435} y={39} w={180} h={54} label="Power BI Pro" sub="import, scheduled" />
+        <FNode x={665} y={39} w={160} h={54} label="Readers" sub="about €12 a seat" />
+        <EdgeLabel x={191} y={46} text="load" />
+        <EdgeLabel x={409} y={46} text="import" />
+        <EdgeLabel x={639} y={46} text="share" />
+
+        {/* tripwires hang off Power BI */}
+        <line x1={525} y1={93} x2={525} y2={140} stroke={FK.NODE_STROKE} strokeWidth={1.2} strokeDasharray="3 4" />
+        <text x={540} y={134} fontSize={9.5} letterSpacing={0.8} fill={FK.AMBER} fontFamily="var(--font-mono)" textAnchor="start">TRIPWIRES</text>
+        {trips.map((t, i) => (
+          <g key={t.label}>
+            <FNode x={380} y={t.y} w={290} h={40} label={t.label} stroke={FK.AMBER} />
+            <path id={`st-t${i}`} d={`M 670 ${t.y + 20} C 710 ${t.y + 20}, 720 238, 760 238`} fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#st-arrow)" />
+          </g>
+        ))}
+        <line x1={380} y1={140} x2={670} y2={140} stroke={FK.NODE_STROKE} strokeWidth={1.2} strokeDasharray="3 4" />
+        <line x1={380} y1={140} x2={380} y2={188} stroke={FK.NODE_STROKE} strokeWidth={1.2} strokeDasharray="3 4" />
+        <FNode x={762} y={208} w={236} h={60} label="Now Fabric earns its bill" sub="pause it, size it small" stroke={FK.FLASH} />
+        <text x={20} y={310} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)">UNTIL ONE TRIPS, FABRIC ONLY ADDS A BILL</text>
+
+        <Dot path="st-e1" dur={1.2} begin={0} />
+        <Dot path="st-e2" dur={1.2} begin={0.9} />
+        <Dot path="st-e3" dur={1.2} begin={1.8} />
+        <Dot path="st-t1" dur={1.6} begin={1} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
+
+/** One number against one threshold rings on every gust and teaches the
+ *  team to ignore the alarm. A window checks the same reading against the
+ *  range for the gear in use, the gust spread and the direction, and only
+ *  then says go. */
+export function WindWindowGates() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  return (
+    <FlowPanel
+      caption="The same wind reading, two ways to judge it. One threshold rings on every gust until nobody listens. A window asks three questions in order (in range for the kite you rigged, gusts close to lulls, wind not blowing offshore) and any no keeps you on the beach."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1040 330" role="img" aria-label="Top row, one threshold: a wind reading feeds one alarm set above 20 knots, which rings on every gust, mostly harmless ones, so the alarm gets ignored, including the one that mattered. Bottom row, a window: the same reading passes three checks in order, in range for the kite you rigged, gust spread small, direction not offshore. If all pass, go out. Any no, stay on shore." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="ww-arrow" />
+
+        <text x={15} y={22} fontSize={11} letterSpacing={2} fill={FK.SUB} fontFamily="var(--font-mono)">ONE THRESHOLD</text>
+        <path id="ww-a1" d="M 165 61 L 273 61" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#ww-arrow)" />
+        <path id="ww-a2" d="M 465 61 L 573 61" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#ww-arrow)" />
+        <path id="ww-a3" d="M 765 61 L 873 61" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#ww-arrow)" />
+        <FNode x={15} y={36} w={150} h={50} label="Wind reading" sub="gusts 14 to 26 kn" />
+        <FNode x={275} y={36} w={190} h={50} label="One alarm" sub="above 20 knots" />
+        <FNode x={575} y={36} w={190} h={50} label="Rings on every gust" sub="mostly harmless ones" stroke={FK.AMBER} />
+        <FNode x={875} y={36} w={150} h={50} label="Ignored" sub="the real one too" stroke={FK.AMBER} />
+        <EdgeLabel x={219} y={40} text="feeds" />
+        <EdgeLabel x={519} y={40} text="fires" />
+        <EdgeLabel x={819} y={40} text="teaches" />
+
+        <line x1={15} y1={120} x2={1025} y2={120} stroke={FK.NODE_STROKE} strokeWidth={1.2} strokeDasharray="4 5" />
+
+        <text x={15} y={156} fontSize={11} letterSpacing={2} fill={FK.SUB} fontFamily="var(--font-mono)">A WINDOW</text>
+        <path id="ww-b1" d="M 145 201 L 183 201" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#ww-arrow)" />
+        <path id="ww-b2" d="M 345 201 L 383 201" fill="none" stroke={FK.FLASH} strokeWidth={1.5} markerEnd="url(#ww-arrow)" />
+        <path id="ww-b3" d="M 545 201 L 583 201" fill="none" stroke={FK.FLASH} strokeWidth={1.5} markerEnd="url(#ww-arrow)" />
+        <path id="ww-b4" d="M 745 201 L 833 201" fill="none" stroke={FK.FLASH} strokeWidth={1.5} markerEnd="url(#ww-arrow)" />
+        <FNode x={15} y={176} w={130} h={50} label="Wind reading" sub="same numbers" />
+        <FNode x={185} y={176} w={160} h={50} label="In range?" sub="for the kite rigged" />
+        <FNode x={385} y={176} w={160} h={50} label="Gusts near lulls?" sub="spread stays small" />
+        <FNode x={585} y={176} w={160} h={50} label="Not offshore?" sub="direction checked" />
+        <FNode x={835} y={176} w={190} h={50} label="Go out" sub="three yeses" stroke={FK.FLASH} />
+        <EdgeLabel x={789} y={180} text="all pass" />
+        {drop(465, 226, 262)}
+        {amberTag(465, 266, 'any no: stay on shore')}
+
+        <Dot path="ww-a1" dur={1.3} begin={0} />
+        <Dot path="ww-a2" dur={1.3} begin={1.4} color={FK.AMBER} />
+        <Dot path="ww-a3" dur={1.3} begin={2.8} color={FK.AMBER} />
+        <Dot path="ww-b1" dur={0.8} begin={0} />
+        <Dot path="ww-b2" dur={0.8} begin={0.9} />
+        <Dot path="ww-b3" dur={0.8} begin={1.8} />
+        <Dot path="ww-b4" dur={1.2} begin={2.7} />
+      </svg>
+    </FlowPanel>
+  )
+}
+
 /** Same AI feature, two lives: the pilot runs on a hand-fixed extract and
  *  works; production runs on live sources nobody cleans and drifts. */
 export function PilotProductionGap() {

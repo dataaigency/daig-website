@@ -3,7 +3,7 @@ export const meta = {
   date: '2026-10-19',
   tags: ['ai pilots', 'data quality', 'data governance'],
   lang: 'en',
-  summary: 'Surveys of European companies keep finding that most AI pilots never reach production, and the barriers named are data quality and integration, not the model. Here is why a pilot hides the problem, and a five-question checklist for the layer underneath.',
+  summary: 'Surveys of European companies keep finding that most AI pilots never reach production, and the barriers named are integration and fragmented data, not the model. Here is why a pilot hides the problem, and a five-question checklist for the layer underneath.',
 }
 
 import { PilotProductionGap } from '../../components/flows/blog/BlogFlows'
@@ -19,19 +19,21 @@ Fewer than you would hope, though every figure comes from a survey with its
 own sample, so treat them as a pattern, not a constant. A July 2026 report
 from the consultancy OMMAX surveyed 250 senior decision-makers in Germany,
 France, Italy, the Netherlands and the UK. It found that 79% of AI
-initiatives fail during or after the pilot stage, and 65% exceed their budget
+initiatives fail during or after the pilot stage, and 65% of the projects
+that do get finished run over their original budget
 ([Consultancy.eu](https://www.consultancy.eu/news/14088/european-companies-face-ai-execution-gap-as-79-of-initiatives-miss-their-goals)).
-A separate vendor survey by Alteryx, run by Coleman Parkes with 525 EU
-respondents, reports that around three quarters of pilots fail to reach
-production
+A separate vendor survey by Alteryx, run by Coleman Parkes with 525
+respondents in the UK, France and Germany, reports that around three quarters
+of pilots fail to reach production
 ([IT Europa](https://iteuropa.com/news/eu-firms-struggle-scale-ai-beyond-pilots-says-alteryx-research)).
 Alteryx sells data tooling, so weigh its framing accordingly. The direction
 still agrees across independent sources.
 
 ## What stops them?
 
-Not the model. In the OMMAX survey the biggest barriers to scaling were
-integration complexity (40%) and data quality (28%). Alteryx names weak data
+Not the model. In the OMMAX survey the biggest barrier to scaling was
+integration complexity (40%), followed by skills shortages (32%), unclear
+return on investment (32%) and fragmented data (30%). Alteryx names weak data
 foundations and low trust in outputs, and points at a specific habit:
 putting generative AI straight on top of raw, poorly governed sources, which
 makes inconsistent answers and hallucinations more likely.
