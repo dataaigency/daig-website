@@ -1,0 +1,162 @@
+export const meta = {
+  title: 'Do you need an EU AI Act consultant, or a checklist?',
+  date: '2026-12-07',
+  tags: ['eu ai act', 'compliance', 'governance'],
+  lang: 'en',
+  summary: 'Most small companies that only use AI tools can cover the EU AI Act with a short checklist. Two questions decide when outside help earns its fee: does the system touch an Annex III area, and have you quietly become its provider?',
+}
+
+import { ConsultantOrChecklist } from '../../components/flows/blog/BlogFlows'
+
+Search for "EU AI Act consultant" and you will find a lot of people ready to
+sell you a compliance programme. Some of you need one. Most of you need a
+spreadsheet and an afternoon. I sell AI governance work myself, so take this
+as a guide from someone with a reason to say yes who is mostly going to say
+no.
+
+## Do you need an EU AI Act consultant?
+
+Usually not, if your company only uses AI tools that other people built and
+none of them decide things about people. Two questions sort almost everyone:
+does the system touch an area on the Act's high-risk list, and did you build,
+rebrand or repurpose it? Two no's means a checklist. One yes means a longer
+checklist and one careful review. Two yeses is where outside help earns its
+fee.
+
+<ConsultantOrChecklist />
+
+## Does your AI touch a high-risk area?
+
+The high-risk list is Annex III of the Act, and it is about what the system
+is used for, not how clever it is. The areas are biometrics, critical
+infrastructure, education, employment, access to essential services such as
+credit scoring and life or health insurance pricing, law enforcement,
+migration, and justice
+([Annex III](https://artificialintelligenceact.eu/annex/3/)).
+
+For a normal company the one that bites is employment. A tool that ranks CVs,
+scores candidates or monitors staff performance sits squarely on the list.
+The Commission's own AI Act Service Desk works through a job-matching and
+ranking tool and concludes it is high-risk, and that a human formally
+reviewing the output does not change that when the ranking heavily influences
+who advances
+([AI Act Service Desk, employment](https://ai-act-service-desk.ec.europa.eu/en/employment-0)).
+
+There is a filter. Article 6(3) lets an Annex III system escape the high-risk
+label when it only does a narrow procedural or preparatory task and does not
+materially influence the decision. It never applies when the system profiles
+people
+([Article 6](https://artificialintelligenceact.eu/article/6/)). That call
+belongs to whoever provides the system, and they have to document it. So if
+your vendor says "we are not high-risk", ask for that assessment in writing.
+
+ChatGPT for drafting emails, Copilot in your spreadsheets, a chatbot on your
+website: none of those are on the list.
+
+## Did you build it, or do you just use it?
+
+The Act splits the world into providers, who put an AI system on the market
+under their name, and deployers, who use one in their work. Providers of
+high-risk systems carry the heavy duties: risk management, technical
+documentation, a quality management system, a conformity assessment. Deployers
+get a much shorter list.
+
+The trap is Article 25. You are treated as the provider of a high-risk system
+if you do any of three things: put your own name or trademark on one, make a
+substantial modification to one, or change the intended purpose of a system
+that was not high-risk so that it becomes high-risk
+([Article 25](https://artificialintelligenceact.eu/article/25/)). The third
+one is the quiet one. Wiring a general-purpose model into a homemade
+"candidate scoring assistant" is a change of purpose. Nobody decided to
+become a provider. It happened in a sprint.
+
+## What can you handle with a checklist?
+
+If both answers were no, this is the whole job:
+
+1. **Keep an inventory.** Every AI tool in use, who uses it, what for. Check
+   each one against Annex III once and write down the answer.
+2. **Check the banned uses.** The prohibited practices have applied since
+   2 February 2025. Emotion recognition at work is the one that catches
+   ordinary companies.
+3. **Do the AI literacy measure and record it.** I wrote up a one-afternoon
+   version in [the Article 4 post](/work/2026-10-ai-literacy-article-4).
+4. **Disclose where Article 50 says so.** Tell people when they are talking
+   to a chatbot, and mark generated content. The details are in
+   [the marking deadline post](/work/2026-09-article-50-marking-deadline).
+5. **Run the Commission's compliance checker.** It is part of the AI Act
+   Service Desk the Commission launched in October 2025. It is still marked
+   beta and it is explicitly not legal advice, but it is the regulator's own
+   sorting tool
+   ([EU AI Act Compliance Checker](https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker)).
+
+If you use a high-risk system but did not build or repurpose it, add the
+deployer list from Article 26: follow the provider's instructions, put a
+competent person in charge of oversight, watch how it behaves and report
+problems, keep the logs it generates for at least six months, and tell
+workers and their representatives before you switch it on
+([Article 26](https://artificialintelligenceact.eu/article/26/)). You have
+time. After the July Omnibus, Annex III duties apply from 2 December 2027,
+which I mapped in
+[the post on the moved deadlines](/work/2026-08-ai-act-deadlines-moved).
+
+## When does outside help earn its fee?
+
+Four situations where the checklist runs out:
+
+- **You are a provider of a high-risk system**, on purpose or through
+  Article 25. A quality management system and a conformity assessment are not
+  an afternoon. Small companies get a simplified documentation form after the
+  Omnibus, which shortens the work and does not remove it
+  ([DLA Piper](https://www.dlapiper.com/en/insights/publications/law-in-tech/2026/digital-omnibus-on-ai)).
+- **You want to rely on the Article 6(3) filter for your own system.** The
+  Commission's guidelines on high-risk classification came out as a draft on
+  19 May 2026 and were still a draft when I checked in early December
+  ([Osborne Clarke](https://www.osborneclarke.com/insights/european-commission-publishes-draft-ai-act-guidelines-high-risk-classification-and)).
+  The Omnibus kept the registration step for these systems in a lighter form,
+  and authorities can ask to see your assessment
+  ([Cooley](https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/)).
+  A borderline call on unfinished guidance deserves a lawyer's signature.
+- **You owe a fundamental rights impact assessment.** Article 27 puts this on
+  public bodies, private companies delivering public services, and anyone
+  using AI for credit scoring or life and health insurance pricing
+  ([Article 27](https://artificialintelligenceact.eu/article/27/)).
+- **You cannot answer question one.** If nobody can list the AI systems in
+  use or say what data they read, no checklist will save you. This is the
+  common one.
+
+## What kind of help: a lawyer or a data person?
+
+Both exist for a reason, and they are not the same purchase. Classification,
+contracts with your vendor and anything you sign for an authority is legal
+work. I am not a lawyer and I will send you to one for it.
+
+The other half is plumbing. Keeping logs for six months, knowing which data
+an agent can reach, showing who overrode what and when: those are
+engineering jobs, and they are the part I do under
+[AI governance and LLMOps](/services/ai-governance-llmops). A legal memo that
+says "logs are retained" is only true if somebody built the retention.
+
+## How do you avoid buying fear?
+
+Check the pitch against three facts. High-risk duties for Annex III are a
+year away, not next month. The fine ceiling for breaking deployer duties is
+€15 million or 3 percent of worldwide turnover, and for SMEs it is whichever
+of the two is lower, not higher
+([Article 99](https://artificialintelligenceact.eu/article/99/)). For a
+company turning over €4 million that ceiling is €120,000. Not nothing, and
+not the headline number either. And nobody can sell a deployer an "AI Act
+certificate", because the Act does not have one for you.
+
+I have left consultant day rates out on purpose. The public cost estimates I
+found vary so widely that quoting one would be decoration.
+
+## Where do you start?
+
+Write down every AI tool your company uses and put a yes or no next to
+"decides something about a person". That list answers most of this post.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6)
+Ask any question about where your AI use lands. You leave the 30 minutes
+with an answer or a clear next step, and if the honest answer is "you need
+the checklist, not me", that is what you will hear.

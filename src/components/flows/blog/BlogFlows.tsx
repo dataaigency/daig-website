@@ -875,3 +875,51 @@ export function WindWindowGates() {
     </FlowPanel>
   )
 }
+
+/** Two questions sort an AI system under the EU AI Act: does it touch an
+ *  Annex III area, and did you build, rebrand or repurpose it. Two no's is
+ *  a checklist, one yes is the deployer list, two yeses is provider work. */
+export function ConsultantOrChecklist() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  return (
+    <FlowPanel
+      caption="Two questions sort almost every company under the EU AI Act. If the system touches no Annex III area, a checklist covers it. If it does and you only use it, you add the Article 26 deployer list. If you built, rebranded or repurposed it, you are treated as its provider, and that is where outside help earns its fee."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1040 315" role="img" aria-label="A left to right sort. An AI system you use reaches the first question: does it touch an Annex III area such as hiring, credit or insurance? If no, the path drops to the green end node: a checklist covering literacy, disclosure and banned uses. If yes, it reaches the second question: did you build, rebrand or repurpose it, the Article 25 test? If no, the path drops to high-risk deployer, with the Article 26 list and one review. If yes, it ends in amber: treated as provider, where outside help earns its fee. The same answer applies when a rights assessment is due. Annex III duties apply from 2 December 2027." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="cc-arrow" />
+
+        <path id="cc-e1" d="M 185 65 L 253 65" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#cc-arrow)" />
+        <path id="cc-e2" d="M 445 65 L 523 65" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#cc-arrow)" />
+        <path id="cc-e3" d="M 755 65 L 833 65" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#cc-arrow)" />
+        <path id="cc-n1" d="M 350 92 L 350 208" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#cc-arrow)" />
+        <path id="cc-n2" d="M 640 92 L 640 208" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#cc-arrow)" />
+
+        <FNode x={15} y={38} w={170} h={54} label="An AI system you use" sub="bought or built" />
+        <FNode x={255} y={38} w={190} h={54} label="Annex III area?" sub="hiring, credit, insurance" />
+        <FNode x={525} y={38} w={230} h={54} label="Built, rebranded, repurposed?" sub="the Article 25 test" />
+        <FNode x={835} y={38} w={190} h={54} label="Treated as provider" sub="outside help earns its fee" stroke={FK.AMBER} />
+        <EdgeLabel x={219} y={45} text="sort" />
+        <EdgeLabel x={484} y={45} text="yes" />
+        <EdgeLabel x={794} y={45} text="yes" />
+        <EdgeLabel x={368} y={154} text="no" />
+        <EdgeLabel x={658} y={154} text="no" />
+
+        <FNode x={240} y={210} w={220} h={54} label="A checklist" sub="literacy, disclosure, banned uses" stroke={FK.FLASH} />
+        <FNode x={525} y={210} w={230} h={54} label="High-risk deployer" sub="Article 26 list, one review" />
+
+        {drop(930, 92, 140)}
+        {amberTag(930, 146, 'rights assessment due: same')}
+
+        <text x={15} y={300} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)">ANNEX III DUTIES APPLY FROM 2 DECEMBER 2027</text>
+
+        <Dot path="cc-e1" dur={1.1} begin={0} />
+        <Dot path="cc-n1" dur={1.4} begin={1.1} />
+        <Dot path="cc-e2" dur={1.1} begin={1.1} />
+        <Dot path="cc-n2" dur={1.4} begin={2.2} />
+        <Dot path="cc-e3" dur={1.1} begin={2.2} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
