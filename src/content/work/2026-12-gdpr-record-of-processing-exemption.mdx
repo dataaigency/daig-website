@@ -1,0 +1,152 @@
+export const meta = {
+  title: 'The GDPR record of processing may soon be optional under 1,000 staff. Keep the map anyway',
+  date: '2026-12-09',
+  tags: ['gdpr', 'data inventory', 'compliance'],
+  lang: 'en',
+  summary: 'On 24 November 2026 the European Parliament approved a GDPR change that lifts the Article 30 record-keeping duty for most organisations under 1,000 employees. It is not law yet, and the questions the record answers are not going anywhere. Here is what changes, what stays, and the one-page version worth keeping.',
+}
+
+import { RecordStillAnswers } from '../../components/flows/blog/BlogFlows'
+
+If you run a company with fewer than 1,000 people, one of the least loved
+GDPR chores is about to become optional for you. On 24 November 2026 the
+European Parliament approved the so-called Omnibus IV change to Article 30,
+the rule that makes you keep a record of processing activities. Before you
+delete the spreadsheet: it is not law yet, and the spreadsheet was never
+really for the regulator anyway.
+
+## What did the European Parliament approve on 24 November 2026?
+
+Parliament approved, at first reading, a regulation that rewrites the
+exemption in Article 30(5) GDPR. Under the agreed text, an organisation with
+fewer than 1,000 employees no longer has to keep a record of processing
+activities, unless the processing is likely to result in a high risk for the
+people the data is about
+([Taylor Wessing](https://www.taylorwessing.com/en/insights-and-events/insights/2026/12/omnibus-iv),
+[DataGuidance](https://www.dataguidance.com/news/eu-european-parliament-adopts-first-reading-position)).
+The Commission proposed a 750-employee line in May 2025. The negotiators
+raised it to 1,000.
+
+Two limits are worth knowing. First, the duty comes back only "if and to the
+extent" that a specific activity is high risk, so you would record those
+activities and not the whole company. Second, according to the summaries I
+could find, core activities that already oblige you to appoint a data
+protection officer stay in scope too
+([Advant Nctm](https://www.advant-nctm.com/en/news/con-lomnibus-iv-cambia-il-registro-dei-trattamenti)).
+
+## Is it law yet?
+
+No. The Council still has to adopt the text formally, and it then has to be
+published in the Official Journal. It enters into force twenty days after
+publication
+([JD Supra](https://jdsupra.com/legalnews/ep-gives-final-approval-to-omnibus-iv-4079218)).
+As I write this on 9 December 2026, I could not find a report of either step.
+Commentators also disagree on whether there is a transition period after that.
+Until the final text is in the Official Journal, today's Article 30 applies
+in full.
+
+## What is the rule today?
+
+Today the exemption starts below 250 employees, and it barely exempts anyone.
+A small company is only excused if its processing is unlikely to result in a
+risk, is occasional, and includes no special categories of data such as
+health records
+([Article 30 GDPR](https://gdpr-info.eu/art-30-gdpr/)). Payroll runs every
+month. A CRM is used every day. Neither is occasional, so in practice nearly
+every company has needed a record since 2018.
+
+That is the real change. The old test asked "is this occasional?", and the
+honest answer was almost always no. The new test asks "is this high risk?",
+and for a lot of ordinary business processing the honest answer is no as
+well.
+
+## What counts as high risk?
+
+High risk is the same threshold that triggers a data protection impact
+assessment under Article 35. The GDPR names three clear cases: systematic and
+extensive profiling that leads to decisions with real effects on people,
+large-scale use of special categories of data, and large-scale monitoring of
+public spaces ([Article 35 GDPR](https://gdpr-info.eu/art-35-gdpr/)). Each
+national authority also publishes its own list of processing that needs an
+assessment, so check the one for your country.
+
+Regulators add softer signals to that list, such as vulnerable people,
+combined datasets and innovative use of technology. Their guidance says that
+meeting two of those signals will in most cases mean an assessment is needed
+([WP248 guidelines](https://ec.europa.eu/newsroom/article29/items/611236)).
+This is why the new exemption and your AI plans collide. An assistant that
+reads customer tickets is ordinary. A model that scores job applicants or
+flags customers as likely to default is the kind of processing these lists
+were written for.
+
+## So can a 200-person company delete its record?
+
+Not yet, and I would not delete it afterwards either. To claim the exemption
+you have to be able to say, for each thing you do with personal data, that it
+is not high risk. You cannot say that without a list of what you do. The
+exemption test needs the map it claims to remove.
+
+The data protection authorities welcomed the simplification, and their
+joint opinion stresses that the exemption does not cover processing that is
+likely to result in a high risk
+([EDPB](https://www.edpb.europa.eu/news/targeted-modifications-of-the-gdpr-edpb-edps-welcome-simplification-of-record-keeping_en)).
+Someone still has to make that call, activity by activity. Nothing else in the GDPR moves either. The accountability principle in
+Article 5(2) still asks you to be able to show that you comply.
+
+## Which questions still need the map?
+
+Four of them, and they arrive whether Article 30 applies to you or not.
+
+<RecordStillAnswers />
+
+1. **A customer asks what you hold about them.** You have one month to
+   answer an access request
+   ([Article 12](https://gdpr-info.eu/art-12-gdpr/)). Without a list of
+   systems, that month goes to searching.
+2. **Something leaks.** You have 72 hours to tell the authority what was
+   affected ([Article 33](https://gdpr-info.eu/art-33-gdpr/)). That is not
+   the moment to find out where customer data lives.
+3. **Is this high risk?** The exemption test itself, every time you start
+   something new.
+4. **Someone wants to plug in an AI tool.** The first question is always
+   "what may it read?" I wrote about how often that question goes unanswered
+   in [the post on AI literacy](/work/2026-10-ai-literacy-article-4), and why
+   it sinks projects later in
+   [the post on pilots that never reach production](/work/2026-10-ai-pilot-production-gap).
+
+This is the part I care about as a data person. A record of processing is
+the cheapest data catalogue you will ever own. Most companies treat it as a
+legal form that lives in a folder. Treated as a working list, it is the same
+inventory every data platform and every AI project starts from.
+
+## What does a record worth keeping look like?
+
+One sheet, one row per activity, seven columns. That is close to what
+Article 30 asks for today, minus the ceremony.
+
+1. **What we do.** "Monthly payroll", "support tickets", "newsletter".
+2. **Why.** The purpose, in one plain sentence.
+3. **Whose data and which data.** Employees, customers, leads. Names, bank
+   details, health notes.
+4. **Where it lives.** The system and its region.
+5. **Who else gets it.** Vendors and processors, including any AI tool.
+6. **How long we keep it.**
+7. **High risk, yes or no, and who decided.** This is the new column. It is
+   your evidence for the exemption.
+
+Twenty rows cover most small companies. Add a row when you add a tool, and
+look at it again once a year.
+
+## What should you do this week?
+
+Nothing drastic. Keep the record you have, add the high-risk column, and wait
+for the Official Journal before you change any policy. If you have no record
+at all, start the one-sheet version now. It will serve you under the old
+rule and the new one.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6) Ask
+me anything about mapping your data or what an AI tool may safely read. You
+will leave the 30 minutes with an answer or a clear next step. If the map
+shows real work to do,
+[the AI governance & LLMOps page](/services/ai-governance-llmops) shows what
+that looks like.

@@ -921,3 +921,56 @@ export function PilotProductionGap() {
     </FlowPanel>
   )
 }
+
+/** Four questions that keep arriving whether or not Article 30 obliges a
+ *  record: each one is answered by looking up the same data map. Without the
+ *  map, every question starts from zero. */
+export function RecordStillAnswers() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const asks = [
+    { y: 34, label: 'Access request', sub: 'one month to answer' },
+    { y: 96, label: 'Data breach', sub: '72 hours to notify' },
+    { y: 158, label: 'Is this high risk?', sub: 'the new exemption test' },
+    { y: 220, label: 'New AI tool', sub: 'what may it read?' },
+  ]
+  const w = 220
+  const h = 44
+  const mapX = 410
+  const mapY = 119
+  const mapH = 60
+  const mid = mapY + mapH / 2
+  return (
+    <FlowPanel
+      caption="The duty to keep a record may go for organisations under 1,000 staff, but the four questions on the left keep arriving. Each one is answered by looking up the same map of what data you hold, why, where and for how long. Without the map, every question starts from zero."
+      minWidth={780}
+    >
+      <svg ref={ref} viewBox="0 0 1020 290" role="img" aria-label="Four questions on the left: an access request with one month to answer, a data breach with 72 hours to notify, whether a processing activity is high risk, and what a new AI tool may read. All four lead into one node, your data map, which leads to an answer in time. A warning under the map says that without it every question starts from zero." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="rs-arrow" />
+        <text x={10} y={18} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)">THE QUESTIONS THAT STAY</text>
+        <text x={mapX + w / 2} y={mapY - 14} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="middle">RECORD OR INVENTORY</text>
+
+        {asks.map((a, i) => (
+          <path key={i} id={`rs-q${i}`} d={`M ${10 + w} ${a.y + h / 2} C ${330} ${a.y + h / 2}, ${320} ${mid}, ${mapX - 2} ${mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#rs-arrow)" />
+        ))}
+        <path id="rs-out" d={`M ${mapX + w} ${mid} L ${788} ${mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#rs-arrow)" />
+        <EdgeLabel x={mapX + w + 80} y={mid - 8} text="looked up" />
+
+        {asks.map((a) => (
+          <FNode key={a.label} x={10} y={a.y} w={w} h={h} label={a.label} sub={a.sub} />
+        ))}
+        <FNode x={mapX} y={mapY} w={w} h={mapH} label="Your data map" sub="what, why, where, who, how long" />
+        <FNode x={790} y={mapY} w={w} h={mapH} label="An answer in time" sub="from one sheet" stroke={FK.FLASH} />
+
+        {drop(mapX + w / 2, mapY + mapH, 214)}
+        {amberTag(mapX + w / 2, 218, 'no map: start from zero')}
+
+        <Dot path="rs-q0" dur={1.6} begin={0} />
+        <Dot path="rs-q1" dur={1.6} begin={0.4} />
+        <Dot path="rs-q2" dur={1.6} begin={0.8} />
+        <Dot path="rs-q3" dur={1.6} begin={1.2} />
+        <Dot path="rs-out" dur={1.4} begin={1.6} />
+      </svg>
+    </FlowPanel>
+  )
+}
