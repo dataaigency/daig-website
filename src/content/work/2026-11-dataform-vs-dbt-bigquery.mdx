@@ -47,7 +47,8 @@ bill.
 
 **dbt Core.** The open source engine is free under Apache 2.0, and dbt Labs
 [says it stays that way](https://www.getdbt.com/blog/fivetran-dbt-20-future)
-in the Rust-based v2 that started rolling out in June 2026. Free does not
+in the Rust-based v2, which is now released. In v2 the Apache-only build is
+called dbt OSS (`pip install dbt-oss`); the name dbt Core stays with v1. Free does not
 mean nothing to run, though. Something has to execute `dbt build` on a
 schedule: a CI job, a small container, an Airflow task. That runner, its
 service account key and its upgrades are yours.
@@ -100,7 +101,7 @@ swap that for a per-seat bill and a second supplier in the chain.
 
 It is also a tool in the middle of a big year. dbt Labs and Fivetran
 [completed their merger](https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents)
-on 1 June 2026, and the engine is being rewritten at the same time. The
+on 1 June 2026, and the rewritten v2 engine shipped in the same year. The
 open source licence commitment is public. I would still pin your version
 and read the upgrade notes before moving a production project to v2.
 
