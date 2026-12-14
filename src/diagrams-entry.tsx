@@ -5,7 +5,7 @@ import { LakehouseFlow, PipelinesFlow, AiDataFlow, GovernanceFlow } from './comp
 import AboutFlow from './components/flows/AboutFlow'
 import WorkFlow from './components/flows/WorkFlow'
 import ProblemChain from './components/flows/ProblemChain'
-import { AuditStackMap, MedallionMistakesMap, SurfPipeline, WarehouseVsLakehouse, AiActTimeline, PowerBiLicensingCliff, RagSheetMusic, MarkingRunway, DataResidencyFork, AvalancheConfidenceFork, LlmMenuFork, PlatformMeteringFork, SharedFormFork, AgentIncidentFork, TideTableVsKpi, LiteracyTrail, SimpleStackTripwires, WindWindowGates, PilotProductionGap, BigQueryLocationLock, EvalSetFork, FabricGdprSplit, SlotsBreakEvenGate, PseudonymKeyFork, TransformRunnerFork, CloudExitToll, QueryGuardrailGates, EditOrGenerateGate, ConsultantOrChecklist, RecordStillAnswers } from './components/flows/blog/BlogFlows'
+import { AuditStackMap, MedallionMistakesMap, SurfPipeline, WarehouseVsLakehouse, AiActTimeline, PowerBiLicensingCliff, RagSheetMusic, MarkingRunway, DataResidencyFork, AvalancheConfidenceFork, LlmMenuFork, PlatformMeteringFork, SharedFormFork, AgentIncidentFork, TideTableVsKpi, LiteracyTrail, SimpleStackTripwires, WindWindowGates, PilotProductionGap, BigQueryLocationLock, EvalSetFork, FabricGdprSplit, SlotsBreakEvenGate, PseudonymKeyFork, TransformRunnerFork, CloudExitToll, QueryGuardrailGates, EditOrGenerateGate, ConsultantOrChecklist, RecordStillAnswers, RentOrHireCrossover } from './components/flows/blog/BlogFlows'
 
 /** Server-render every flow diagram to markup so scripts/export-diagrams.mjs
  *  can extract standalone SVG files into assets/diagrams/. */
@@ -49,6 +49,7 @@ export function renderAll(): Record<string, string> {
     'blogs/edit-or-generate-gate': <EditOrGenerateGate />,
     'blogs/consultant-or-checklist': <ConsultantOrChecklist />,
     'blogs/record-still-answers': <RecordStillAnswers />,
+    'blogs/rent-or-hire-crossover': <RentOrHireCrossover />,
   }
   return Object.fromEntries(Object.entries(items).map(([name, el]) => [name, renderToStaticMarkup(el)]))
 }
