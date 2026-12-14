@@ -1,0 +1,160 @@
+export const meta = {
+  title: 'Fractional data engineer, consultant or full-time hire? The honest maths, in euros',
+  date: '2026-12-14',
+  tags: ['hiring', 'data team', 'small business'],
+  lang: 'en',
+  summary: 'Two questions settle it: does the work end, and how many days a month does it really need? With public European figures, renting by the day is cheaper until about ten days a month.',
+}
+
+import { RentOrHireCrossover } from '../../components/flows/blog/BlogFlows'
+
+Your reports are late, the person who built the pipelines has left, and
+somebody has said "we need a data engineer". Three options land on the table:
+hire one, bring in a consultant, or rent a fractional one for a few days a
+month.
+
+A disclosure before anything else. I run a one-person practice, so I am on
+the outside side of this comparison. I have tried to write the page I would
+want to read if I were the one signing, including the cases where the right
+answer is not me.
+
+## What is the difference between a consultant, a fractional data engineer and a hire?
+
+The difference is the shape of the work, not the skill.
+
+- **A consultant** comes for a piece of work that ends. Design the platform,
+  run the migration, fix the mess, hand it over, leave.
+- **A fractional data engineer** stays, but only for a slice of the week. A
+  day a week or a few days a month, every month, running and improving what
+  you have.
+- **A hire** is yours full-time. They own the platform, sit in your meetings
+  and are there when it breaks on a Tuesday.
+
+The first two are paid by the day. The third is paid by the year. So the
+choice comes down to two questions: does the work end, and how many days a
+month does it really need?
+
+## What does a full-time data engineer cost a European employer?
+
+More than the salary on the offer letter, by roughly a third. Here is one
+worked example from public figures.
+
+Robert Half's Dutch salary guide puts a data engineer between €64,750 and
+€97,250 gross a year, with the midpoint at €81,000
+([Robert Half Netherlands](https://www.roberthalf.com/nl/en/job-details/data-engineer)).
+On top of the salary come employer social contributions and other non-wage
+costs. Eurostat puts those at 24.8 percent of total labour cost on average in
+the EU in 2025, and 32.3 percent in France, the highest in the Union
+([Eurostat, 31 March 2026](https://ec.europa.eu/eurostat/product?code=ddn-20260331-2)).
+
+Apply the EU average to the Dutch midpoint and the salary is about three
+quarters of the real cost. That makes roughly €108,000 a year, or about
+€9,000 a month. It is my arithmetic on two public numbers, not a quote, and
+it leaves out the recruiter, the laptop and the months before the person is
+useful. Your payroll provider can give you the exact figure for your country
+in one email.
+
+## What does a freelance data engineer cost per day?
+
+In the German-speaking market, about €108 an hour. That is the average rate
+for data and analytics freelancers in freelancermap's Freelancer-Kompass
+2026, a survey of 1,310 freelancers run in January and February 2026. The
+average across all fields was €103
+([freelancermap](https://www.freelancermap.de/blog/stundensatz-it-freelancer/)).
+An eight hour day at that rate is €864.
+
+Rates differ a lot by country and by seniority. The French job board
+Free-Work lists an average of about €549 a day for its data developer
+category, which includes data engineers
+([Free-Work](https://www.free-work.com/fr/tech-it/data-engineer/rate-tjm-freelance)).
+A consultant on a project and a fractional engineer on a retainer draw from
+the same pool of people, so their day rates sit in the same range. What
+changes is how many days you buy.
+
+## When is renting cheaper than hiring?
+
+Below about ten days a month, with these numbers. Divide the yearly cost of
+the employee by the day rate and you get the crossover: €108,000 divided by
+€864 is 125 days a year, a little over ten a month.
+
+<RentOrHireCrossover />
+
+One day a week is about four days a month, or roughly €3,450. That is well
+under half the cost of the employee. Four days a week is about €15,000 a
+month, and you are now paying a large premium for flexibility you are not
+using.
+
+The crossover moves with your inputs. A lower day rate pushes it right, a
+higher salary pushes it right, a senior architect's rate pulls it left. Run
+it with your own two numbers. The shape will hold: day rates win for small
+or temporary work, a salary wins for steady work that fills most of the
+week.
+
+## When is hiring clearly the right call?
+
+When the work is steady, fills more than half the week, and matters every
+day. Three signs:
+
+- **Data is the product.** If customers pay for something your pipelines
+  produce, the person who runs them should be on your payroll.
+- **Things break on a schedule you do not control.** A fractional engineer
+  who is in on Thursdays is not much use for the load that fails on Tuesday
+  morning.
+- **You already have one data person.** The second hire is far easier than
+  the first, because somebody can judge the candidates and review the work.
+
+Plan for the wait. Ashby's hiring data shows time to hire across EMEA has
+held between 37 and 43 days from 2021 to 2026, for all roles
+([Ashby](https://www.ashbyhq.com/ashby-one/2026/london/talent-trends)).
+Then add the notice period your new colleague has to serve.
+
+## When does a consultant or a fractional engineer fit better?
+
+A consultant fits when you can describe what finished looks like. Moving off
+spreadsheets onto [a first proper data platform](/services/lakehouse-architecture),
+or working out [whether you need Fabric at all](/work/2026-10-fabric-or-power-bi-and-a-database).
+You pay for a hard stretch of senior work once, then stop paying.
+
+A fractional engineer fits when the work never ends but is small. Twelve
+pipelines, one warehouse, a monthly round of fixes and one improvement at a
+time. That is real work, but it is a day a week, not five. It is also the
+common way to cover the gap while you hire.
+
+Both have honest downsides. You do not get someone in the room every day.
+You share their attention with other clients. And the knowledge walks out
+with them unless you insist on documentation, tests and
+[pipelines that run themselves](/services/automation-dataops). Insist on all
+three.
+
+## Is there a legal catch with long freelance contracts?
+
+Yes, and it favours the small, clearly scoped setup. A freelancer who works
+for you full-time, under your direction, for a year, starts to look like an
+employee to a tax office. In the Netherlands the tax authority has been
+enforcing against false self-employment again since 1 January 2025
+([Rijksoverheid](https://www.rijksoverheid.nl/actueel/nieuws/2024/12/18/in-2025-geen-boetes-bij-handhaving-schijnzelfstandigheid)).
+Germany, Belgium and France each have their own version of the rule.
+
+I am not a lawyer and the rules differ per country, so check with your
+accountant. The practical point is simple. If you need someone four or five
+days a week for the foreseeable future, that is a job. Offer one.
+
+## So which one should you pick?
+
+Ask the two questions in order.
+
+1. **Does the work end?** If yes, scope it and bring in a consultant.
+2. **If it does not end, how many days a month does it need?** Under about
+   ten, rent a fraction. Over that and steady, hire.
+
+Plenty of companies go through all three in sequence, and that is fine: a
+project to build the thing, a fraction to keep it running, a hire once it
+has grown into a full job. The expensive mistake is the first hire made too
+early, alone, with nobody to check their work. If the real question is why
+the last data project stalled, start with
+[the pilot that worked and the production that did not](/work/2026-10-ai-pilot-production-gap).
+
+Not sure which side of the line you are on?
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6) Ask any
+question, and you will leave with an answer or a clear next step from the free
+30 minutes.

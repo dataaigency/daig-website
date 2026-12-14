@@ -970,3 +970,57 @@ export function BigQueryLocationLock() {
     </FlowPanel>
   )
 }
+
+/** Day-rate work costs nothing when unused and climbs with every day bought;
+ *  an employee costs the same whether the week is full or empty. The two
+ *  lines cross at about ten days a month with the post's public figures. */
+export function RentOrHireCrossover() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const ticks = [4, 8, 12, 16, 20]
+  const px = (d: number) => 90 + d * 40
+  return (
+    <FlowPanel
+      caption="A day rate starts at zero and climbs with every day you buy. An employee costs the same whether the week is full or empty. With a €864 day rate and an employee at about €9,000 a month all in, the lines cross at about ten days a month: below that, rent by the day, above it and steady, hire."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1020 364" role="img" aria-label="A cost chart with days of work needed per month along the bottom, from 0 to 20, and monthly cost up the side. A flat line shows an employee at about 9,000 euros a month however many days are needed. A rising line shows day-rate work at 864 euros a day, starting at zero and reaching about 17,000 euros at 20 days. The lines cross at about 10 days a month, marked in amber. Below the chart, the range left of the crossover is labelled rent by the day, consultant if the work ends and fractional if it stays, and the range right of it is labelled hire." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <text x={20} y={26} fontSize={11} letterSpacing={2} fill={FK.SUB} fontFamily="var(--font-mono)">MONTHLY COST, BY DAYS OF WORK YOU NEED</text>
+
+        {/* axes */}
+        <line x1={90} y1={270} x2={890} y2={270} stroke={FK.EDGE} strokeWidth={1.5} />
+        <line x1={90} y1={50} x2={90} y2={270} stroke={FK.EDGE} strokeWidth={1.5} />
+        {ticks.map((d) => (
+          <g key={d}>
+            <line x1={px(d)} y1={270} x2={px(d)} y2={276} stroke={FK.EDGE} strokeWidth={1.5} />
+            <text x={px(d)} y={290} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="middle">{d}</text>
+          </g>
+        ))}
+        <text x={906} y={274} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)">DAYS A MONTH</text>
+        <text x={80} y={274} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="end">€0</text>
+        <text x={80} y={166} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="end">€9K</text>
+        <text x={80} y={67} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="end">€17K</text>
+
+        {/* employee: flat whatever the week holds */}
+        <path id="rh-hire" d="M 90 162 L 890 162" fill="none" stroke={FK.SUB} strokeWidth={1.5} />
+        <text x={102} y={150} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)">EMPLOYEE, ALL IN: ABOUT €9,000 A MONTH</text>
+
+        {/* day rate: zero when unused, climbs per day bought */}
+        <path id="rh-rate" d="M 90 270 L 890 62.6" fill="none" stroke={FK.TEXT} strokeWidth={1.5} />
+        <text x={760} y={70} fontSize={10.5} letterSpacing={0.8} fill={FK.TEXT} fontFamily="var(--font-mono)" textAnchor="end">DAY RATE: €864 A DAY</text>
+
+        {/* crossover */}
+        {drop(506, 170, 270)}
+        <rect x={501} y={157} width={10} height={10} transform="rotate(45 506 162)" fill={FK.AMBER} />
+        <text x={522} y={186} fontSize={10.5} letterSpacing={0.8} fill={FK.AMBER} fontFamily="var(--font-mono)">CROSSOVER: ABOUT 10 DAYS A MONTH</text>
+
+        {/* the two ranges */}
+        <FNode x={90} y={304} w={406} h={48} label="Rent by the day" sub="consultant if the work ends, fractional if it stays" />
+        <FNode x={516} y={304} w={374} h={48} label="Hire" sub="steady work that fills most of the week" />
+
+        <Dot path="rh-rate" dur={4} begin={0.2} />
+        <Dot path="rh-hire" dur={4} begin={0.2} color={FK.SUB} />
+      </svg>
+    </FlowPanel>
+  )
+}
