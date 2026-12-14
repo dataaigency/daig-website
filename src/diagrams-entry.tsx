@@ -5,7 +5,7 @@ import { LakehouseFlow, PipelinesFlow, AiDataFlow, GovernanceFlow } from './comp
 import AboutFlow from './components/flows/AboutFlow'
 import WorkFlow from './components/flows/WorkFlow'
 import ProblemChain from './components/flows/ProblemChain'
-import { AuditStackMap, MedallionMistakesMap, SurfPipeline, WarehouseVsLakehouse, AiActTimeline, PowerBiLicensingCliff, RagSheetMusic, MarkingRunway, DataResidencyFork, AvalancheConfidenceFork, LlmMenuFork, PlatformMeteringFork, SharedFormFork, AgentIncidentFork, TideTableVsKpi, LiteracyTrail, SimpleStackTripwires, WindWindowGates, PilotProductionGap, BigQueryLocationLock, EvalSetFork, FabricGdprSplit, SlotsBreakEvenGate } from './components/flows/blog/BlogFlows'
+import { AuditStackMap, MedallionMistakesMap, SurfPipeline, WarehouseVsLakehouse, AiActTimeline, PowerBiLicensingCliff, RagSheetMusic, MarkingRunway, DataResidencyFork, AvalancheConfidenceFork, LlmMenuFork, PlatformMeteringFork, SharedFormFork, AgentIncidentFork, TideTableVsKpi, LiteracyTrail, SimpleStackTripwires, WindWindowGates, PilotProductionGap, BigQueryLocationLock, EvalSetFork, FabricGdprSplit, SlotsBreakEvenGate, PseudonymKeyFork } from './components/flows/blog/BlogFlows'
 
 /** Server-render every flow diagram to markup so scripts/export-diagrams.mjs
  *  can extract standalone SVG files into assets/diagrams/. */
@@ -42,6 +42,7 @@ export function renderAll(): Record<string, string> {
     'blogs/eval-set-fork': <EvalSetFork />,
     'blogs/fabric-gdpr-split': <FabricGdprSplit />,
     'blogs/slots-break-even-gate': <SlotsBreakEvenGate />,
+    'blogs/pseudonym-key-fork': <PseudonymKeyFork />,
   }
   return Object.fromEntries(Object.entries(items).map(([name, el]) => [name, renderToStaticMarkup(el)]))
 }
