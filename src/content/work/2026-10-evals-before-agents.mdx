@@ -42,7 +42,7 @@ history:
 
 That last one matters more than it looks. The same write-up warns that
 one-sided evals produce one-sided agents: test only "should search" and you
-get an agent that searches for everything.
+get an agent that searches for almost everything.
 
 One European note. If a case comes from a real customer message, strip the
 personal data before it goes into a shared test file. A test set that quietly
@@ -80,8 +80,8 @@ guard. Time to add harder cases, drawn from the new failures.
 
 Because an agent multiplies the cost of not knowing. A chatbot that is wrong
 gives one bad answer. An agent that is wrong acts on it, across several steps,
-with real data. Gartner expects more than 40% of enterprise agents to be
-demoted or switched off by 2027 over governance gaps found only after
+with real data. Gartner expects 40% of enterprises to demote or switch off
+autonomous AI agents by 2027 over governance gaps found only after
 incidents
 ([Gartner](https://www.gartner.com/en/newsroom/press-releases/2026-05-26-gartner-says-applying-uniform-governance-across-ai-agents-will-lead-to-enterprise-ai-agent-failure)).
 An eval set will not fix that alone. Logging and identity matter too, as I
