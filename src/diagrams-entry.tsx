@@ -5,7 +5,7 @@ import { LakehouseFlow, PipelinesFlow, AiDataFlow, GovernanceFlow } from './comp
 import AboutFlow from './components/flows/AboutFlow'
 import WorkFlow from './components/flows/WorkFlow'
 import ProblemChain from './components/flows/ProblemChain'
-import { AuditStackMap, MedallionMistakesMap, SurfPipeline, WarehouseVsLakehouse, AiActTimeline, PowerBiLicensingCliff, RagSheetMusic, MarkingRunway, DataResidencyFork, AvalancheConfidenceFork, LlmMenuFork, PlatformMeteringFork, SharedFormFork, AgentIncidentFork, TideTableVsKpi, LiteracyTrail, SimpleStackTripwires, WindWindowGates, PilotProductionGap, BigQueryLocationLock, EvalSetFork, FabricGdprSplit, SlotsBreakEvenGate, PseudonymKeyFork, TransformRunnerFork, CloudExitToll } from './components/flows/blog/BlogFlows'
+import { AuditStackMap, MedallionMistakesMap, SurfPipeline, WarehouseVsLakehouse, AiActTimeline, PowerBiLicensingCliff, RagSheetMusic, MarkingRunway, DataResidencyFork, AvalancheConfidenceFork, LlmMenuFork, PlatformMeteringFork, SharedFormFork, AgentIncidentFork, TideTableVsKpi, LiteracyTrail, SimpleStackTripwires, WindWindowGates, PilotProductionGap, BigQueryLocationLock, EvalSetFork, FabricGdprSplit, SlotsBreakEvenGate, PseudonymKeyFork, TransformRunnerFork, CloudExitToll, QueryGuardrailGates } from './components/flows/blog/BlogFlows'
 
 /** Server-render every flow diagram to markup so scripts/export-diagrams.mjs
  *  can extract standalone SVG files into assets/diagrams/. */
@@ -45,6 +45,7 @@ export function renderAll(): Record<string, string> {
     'blogs/pseudonym-key-fork': <PseudonymKeyFork />,
     'blogs/transform-runner-fork': <TransformRunnerFork />,
     'blogs/cloud-exit-toll': <CloudExitToll />,
+    'blogs/query-guardrail-gates': <QueryGuardrailGates />,
   }
   return Object.fromEntries(Object.entries(items).map(([name, el]) => [name, renderToStaticMarkup(el)]))
 }
