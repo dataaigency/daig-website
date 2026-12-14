@@ -20,7 +20,7 @@ leave with you, and where does the line sit? Here is my working answer.
 ## What does Microsoft actually cover?
 
 The platform side. Microsoft publishes SOC 1, SOC 2 and SOC 3 reports for
-Fabric ([Fabric blog](https://blog.fabric.microsoft.com/en-us/blog/author/Rick%20Xu)),
+Fabric ([Fabric blog](https://blog.fabric.microsoft.com/en-us/blog/microsoft-fabric-compliance-offerings/)),
 and it has announced ISO/IEC 27001, 27017, 27018 and 27701 certificates
 ([Fabric community update](https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Updated-Microsoft-Fabric-compliance-offerings/ba-p/5172035)).
 Those are independent audits of how the service is run: access control,
@@ -77,11 +77,16 @@ its files so you can time travel. A plain DELETE removes the rows from the
 current version. The old files stay until a vacuum removes them
 ([the Delta Lake mechanics, from Databricks' docs](https://docs.databricks.com/gcp/security/privacy/gdpr-delta)).
 So an erasure request is a two step job: delete, then vacuum within a period
-you can defend, and handle backups and downstream copies on purpose.
+you can defend, and handle backups and downstream copies on purpose. Two
+Fabric details stretch the clock. By default a vacuum only removes files
+older than seven days
+([Fabric vacuum docs](https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-vacuum)),
+and OneLake then keeps deleted files recoverable for another seven days
+([OneLake soft delete](https://learn.microsoft.com/en-us/fabric/onelake/soft-delete)).
 Shortening retention to make erasure real also removes your ability to
-restore, which is a business decision to take with whoever owns the risk. I
-could not find a Microsoft page that walks through this for Fabric
-specifically, so test it on your own tables before you promise a deadline to
+restore, which is a business decision to take with whoever owns the risk. Microsoft
+documents the pieces, but I found no single erasure walkthrough for Fabric,
+so test it on your own tables before you promise a deadline to
 a data subject.
 
 ## What about Copilot and the AI features?
@@ -91,7 +96,7 @@ settings that control whether data sent to Azure OpenAI may be processed
 outside your capacity's region, and Microsoft's blog says capacities inside
 the EU data boundary do not need to enable that cross-geo setting, so EU
 capacity data is not stored or processed outside the boundary
-([Fabric data agent settings](https://learn.microsoft.com/en-ie/Fabric/data-science/data-agent-tenant-settings)).
+([Fabric data agent settings](https://learn.microsoft.com/en-ie/Fabric/data-science/data-agent-tenant-settings), [Fabric blog](https://blog.fabric.microsoft.com/en/blog/exciting-updates-for-copilot-in-microsoft-fabric)).
 Read your tenant's own settings, because wording and defaults change. If a
 feature is on and nobody remembers switching it on, that is the finding.
 
@@ -101,7 +106,7 @@ feature is on and nobody remembers switching it on, that is the finding.
 2. Collect Microsoft's data processing terms and audit reports in one folder.
 3. List the personal data in Fabric, with a purpose beside each table.
 4. Review who can open each workspace. Remove "everyone".
-5. Run a test erasure on a copy of one table: delete, vacuum, confirm.
+5. Run a test erasure on a copy of one table: delete, vacuum, wait out soft delete, confirm.
 6. Check the Copilot and cross-geo tenant settings and note the result.
 
 None of this needs a bigger platform. It needs an afternoon and someone to
