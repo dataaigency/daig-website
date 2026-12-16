@@ -1,0 +1,180 @@
+export const meta = {
+  title: 'Can you analyse customer data without consent? Legitimate interest, after the final EDPB guidelines',
+  date: '2026-12-16',
+  tags: ['gdpr', 'legitimate interest', 'analytics'],
+  lang: 'en',
+  summary: 'On 10 November 2026 the European data protection authorities adopted their final guidelines on legitimate interest, the GDPR basis most analytics quietly runs on. Often you can analyse customer data without consent, but only if the use clears three gates in a row. Here is the test in plain words, what the final text changed, and a one-row assessment a small team can actually keep.',
+}
+
+import { LegitimateInterestGates } from '../../components/flows/blog/BlogFlows'
+
+Most company analytics runs on a GDPR legal basis that nobody in the data
+team chose. Somewhere in the privacy notice it says "legitimate interest",
+and the dashboards, churn scores and usage reports have leaned on those two
+words ever since. In November the European regulators published their final
+view on what those two words require. It is worth twenty minutes of a data
+person's time, because the test is yours to run, not only legal's.
+
+## What did the EDPB adopt on 10 November 2026?
+
+The European Data Protection Board adopted the final version of its
+guidelines on legitimate interest, the legal basis in Article 6(1)(f) GDPR.
+It is version 2.0 of Guidelines 1/2024 and it replaces the consultation draft
+from October 2024, after a public consultation that drew 80 contributions
+([EDPB, PDF](https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines_202401_legitimateinterest_v2_en.pdf),
+[A&O Shearman](https://www.aoshearman.com/en/insights/ao-shearman-on-data/european-data-protection-board-adopts-guidelines),
+[IDPC](https://idpc.org.mt/news-latest/edpb-adopts-final-guidelines-on-processing-personal-data-based-on-legitimate-interest/)).
+
+Guidelines are not law. They are how the national authorities say they will
+read the law, which makes them the best available preview of what an
+inspector would ask you. The December law-firm summaries agree on the
+headline: legitimate interest is neither a default nor a last resort
+([Foley](https://www.foley.com/insights/publications/2026/12/no-more-default-setting-what-the-edpbs-final-guidance-on-legitimate-interests-means-for-your-business/)).
+You do not get it by writing it in a notice. You get it by passing a test.
+
+## Can you analyse customer data without consent?
+
+Often yes. Consent is one of six legal bases in
+[Article 6 GDPR](https://gdpr-info.eu/art-6-gdpr/), and it is not ranked
+above the others. Legitimate interest is the one that fits most internal
+analysis: you have a reason, the analysis serves it, and the people in the
+data would not be harmed or surprised by it.
+
+A plain business reason counts. In October 2024 the Court of Justice ruled
+in the KNLTB case (C-621/22) that a purely commercial interest can be a
+legitimate interest, as long as it is lawful. The interest does not have to
+be written into a law somewhere
+([CMS](https://cms.law/en/nld/legal-updates/european-court-overrules-dutch-data-protection-authority-a-purely-commercial-interest-can-constitute-a-lawful-basis-for-the-processing-of-personal),
+[EUR-Lex summary](https://eur-lex.europa.eu/eli/C/2025/686/oj)). The same
+judgment stressed that the other two parts of the test weigh just as much.
+That is where most uses pass or fail.
+
+## What are the three tests?
+
+Three gates in a row. A data use has to clear all of them, and each one
+fails in its own way.
+
+<LegitimateInterestGates />
+
+1. **Is there a real interest?** It has to be lawful, clearly stated, and
+   real and present, so not speculative
+   ([CMS on the EDPB's wording](https://cms.law/en/int/legal-updates/edpb-opinion-28-2024-key-takeaways-on-processing-personal-data-in-the-context-of-ai-models)).
+   "Reduce churn among paying customers" passes. "We might need it one day"
+   does not.
+2. **Is the processing necessary?** If a gentler way reaches the same goal,
+   you have to take it. Counts instead of names. Thirteen months instead of
+   forever. Five analysts instead of the whole company.
+3. **Does your interest outweigh theirs?** This is the balancing test. It
+   looks at how sensitive the data is, the scale, what could happen to the
+   person, and what they would reasonably expect at the moment you collected
+   the data
+   ([National Law Review](https://natlawreview.com/article/no-more-default-setting-what-edpbs-final-guidance-legitimate-interests-means-your)).
+
+Passing is not the end. Under [Article 21](https://gdpr-info.eu/art-21-gdpr/)
+anyone can object, and you then have to stop unless you can show compelling
+grounds. For direct marketing the objection always wins.
+
+## What changed in the final text?
+
+Mostly the balancing step, and mostly in a practical direction. This section
+leans on the December law-firm summaries of the final text, so read the
+original before you rely on a detail.
+
+- **Interests have weight.** The weight of your interest is now an explicit
+  part of the balance. A minor interest only carries a minor impact on
+  people. A weightier one can carry more, with safeguards
+  ([Dudkowiak](https://www.dudkowiak.com/blog/edpb-legitimate-interest-guidelines-fraud-prevention-marketing-ai/)).
+- **What you do to limit the impact counts.** The section on mitigating
+  measures was reworked, and the final text gives more room to measures
+  that reduce the effect on people
+  ([Burges Salmon](https://www.burges-salmon.com/articles/102oegr/european-data-protection-board-adopts-guidelines-on-legitimate-interest-following)).
+- **You have to name the interest.** [Article 13](https://gdpr-info.eu/art-13-gdpr/)
+  already says so: when you collect the data, you tell people which
+  legitimate interest you pursue. "For our legitimate interests" is not an
+  answer.
+- **There is a flowchart.** The final version comes with an annex that walks
+  through the assessment step by step.
+
+## Where does legitimate interest clearly not work?
+
+Four places, and data teams walk into the first one all the time.
+
+**Tracking cookies.** Reading or writing a cookie on someone's device falls
+under the ePrivacy rules, which ask for consent first unless the cookie is
+strictly necessary. The guidelines leave those rules untouched. Passing the
+GDPR test does not replace the cookie banner.
+
+**Cross-site ad tracking.** Following people across sites and devices to
+build marketing profiles is, per the summaries, very unlikely to pass the
+balancing test
+([PPC Land](https://ppc.land/cross-site-ad-tracking-will-rarely-pass-legitimate-interest-test-edpb-says/)).
+
+**Unsolicited marketing email or SMS.** Where ePrivacy asks for prior
+consent, legitimate interest cannot stand in for it.
+
+**Health and other special categories.** [Article 9](https://gdpr-info.eu/art-9-gdpr/)
+adds its own lock. A legitimate interest alone never opens it.
+
+## How would common data team uses land?
+
+This is my reading as a data architect, not a ruling. The real answer comes
+from running the test on your own data.
+
+| Use | Likely outcome | Why |
+|---|---|---|
+| Product usage dashboards on logged-in customers, aggregated | Usually passes | Clear interest, low impact, expected |
+| Fraud checks on payments | Passes when kept tight | [Recital 47](https://gdpr-info.eu/recitals/no-47/) names fraud prevention; only what is strictly needed |
+| Tailoring offers to existing customers | Can pass | A recognised interest; the balance decides, and objection must be easy |
+| Churn score that changes price or service per person | Hard | Real effects on a person raise the bar |
+| Cross-site advertising profiles | Very unlikely | Fails on expectations and impact |
+| Anything built on health data | Not on this basis alone | Article 9 needs its own condition |
+
+## Does this cover training or running AI on customer data?
+
+It can, through the same three gates. The EDPB said so in its opinion on AI
+models in December 2024: legitimate interest can be a basis for developing
+or deploying a model, if the test is passed
+([EDPB](https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en)).
+
+You may have read that the EU is about to make this automatic. It is not
+law. The Commission's Digital Omnibus proposed a new GDPR article on AI and
+legitimate interest. The Council's negotiating position of 21 October 2026
+softened it, with a recital saying AI development does not in itself
+constitute a legitimate interest, and the European Parliament had no
+position yet in the latest reports I found
+([EU Internet Policy](https://euinternetpolicy.wordpress.com/2026/10/23/the-councils-digital-omnibus-mandate-what-it-would-change-in-the-gdpr/)).
+Until that changes, an AI feature on customer data gets the same test as a
+dashboard. I covered a neighbouring piece of that file in
+[the post on pseudonymised data](/work/2026-11-pseudonymised-data-personal-data).
+
+## What does a one-row assessment look like?
+
+One row per data use, six columns. If you kept the one-sheet record from
+[the record of processing post](/work/2026-12-gdpr-record-of-processing-exemption),
+these are extra columns on the same sheet.
+
+1. **The use and the interest**, in one specific sentence.
+2. **Why it is needed**, and the gentler option you rejected.
+3. **What data, whose, how sensitive.**
+4. **Would they expect it?** Answer as a customer, not as the company.
+5. **What limits the impact.** Aggregation, pseudonymisation, short
+   retention, few readers.
+6. **How to object**, and who decided, on which date.
+
+The part I like as an engineer: columns two and five are design decisions.
+A pipeline that aggregates early and drops identifiers at the silver layer
+passes this test more easily than one that copies raw tables everywhere.
+Good architecture is most of the paperwork.
+
+## What should you do this week?
+
+Find every place your privacy notice says "legitimate interest". For each
+one, check that it names the actual interest. Then write the row. Where you
+cannot fill in column two, you have found a table to trim.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6) Ask
+me anything about what your analytics or an AI feature may use. You will
+leave the 30 minutes with an answer or a clear next step. If the rows show
+real work to do,
+[the AI governance & LLMOps page](/services/ai-governance-llmops) shows what
+that looks like.
