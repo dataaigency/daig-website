@@ -1529,3 +1529,54 @@ export function RentOrHireCrossover() {
     </FlowPanel>
   )
 }
+
+/** Legitimate interest as three gates in a row, each with its own way to fail. */
+export function LegitimateInterestGates() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  return (
+    <FlowPanel
+      caption="Legitimate interest is three gates in a row, and a data use has to clear all of them. A vague purpose stops at the first. A use that works with less data goes back to be trimmed at the second. A use people would not expect fails the third, and then you ask for consent or drop it. Clearing all three is not the end: anyone can still object."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1040 315" role="img" aria-label="A left to right run of three gates. One data use with one purpose reaches gate one: is there a real interest, meaning lawful, specific and present? If no, the path drops in amber to no basis here, because the purpose is vague or speculative. If yes, it reaches gate two: is the processing necessary, meaning no gentler way works? If no, it drops to trim it first, with less data and fewer people. If yes, it reaches gate three: does your interest outweigh their rights and their surprise? If no, it drops to ask consent or drop it. If yes, it ends in the green node: the basis holds, and objection stays open. A note at the bottom says tracking cookies need ePrivacy consent first and this test does not replace it." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="lg-arrow" />
+
+        <path id="lg-e0" d="M 175 65 L 223 65" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#lg-arrow)" />
+        <path id="lg-e1" d="M 395 65 L 443 65" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#lg-arrow)" />
+        <path id="lg-e2" d="M 615 65 L 663 65" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#lg-arrow)" />
+        <path id="lg-e3" d="M 835 65 L 883 65" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#lg-arrow)" />
+        <path id="lg-n1" d="M 310 92 L 310 208" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#lg-arrow)" />
+        <path id="lg-n2" d="M 530 92 L 530 208" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#lg-arrow)" />
+        <path id="lg-n3" d="M 750 92 L 750 208" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#lg-arrow)" />
+
+        <FNode x={15} y={38} w={160} h={54} label="One data use" sub="one purpose" />
+        <FNode x={225} y={38} w={170} h={54} label="1. A real interest?" sub="lawful, specific, present" />
+        <FNode x={445} y={38} w={170} h={54} label="2. Necessary?" sub="no gentler way works" />
+        <FNode x={665} y={38} w={170} h={54} label="3. Does it outweigh?" sub="their rights, their surprise" />
+        <FNode x={885} y={38} w={140} h={54} label="The basis holds" sub="objection stays open" stroke={FK.FLASH} />
+        <EdgeLabel x={199} y={45} text="test" />
+        <EdgeLabel x={419} y={45} text="yes" />
+        <EdgeLabel x={639} y={45} text="yes" />
+        <EdgeLabel x={859} y={45} text="yes" />
+        <EdgeLabel x={328} y={154} text="no" />
+        <EdgeLabel x={548} y={154} text="no" />
+        <EdgeLabel x={768} y={154} text="no" />
+
+        <FNode x={215} y={210} w={190} h={54} label="No basis here" sub="vague or speculative purpose" stroke={FK.AMBER} />
+        <FNode x={435} y={210} w={190} h={54} label="Trim it first" sub="less data, fewer people" stroke={FK.AMBER} />
+        <FNode x={655} y={210} w={190} h={54} label="Ask consent, or drop it" sub="people would not expect it" stroke={FK.AMBER} />
+
+        <text x={15} y={300} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)">TRACKING COOKIES NEED EPRIVACY CONSENT FIRST. THIS TEST DOES NOT REPLACE IT.</text>
+
+        <Dot path="lg-e0" dur={1} begin={0} />
+        <Dot path="lg-e1" dur={1} begin={1} />
+        <Dot path="lg-e2" dur={1} begin={2} />
+        <Dot path="lg-e3" dur={1} begin={3} />
+        <Dot path="lg-n1" dur={1.6} begin={1} color={FK.AMBER} />
+        <Dot path="lg-n2" dur={1.6} begin={2} color={FK.AMBER} />
+        <Dot path="lg-n3" dur={1.6} begin={3} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
