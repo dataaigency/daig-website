@@ -43,7 +43,8 @@ each one did
 ([history schema](https://docs.databricks.com/aws/en/tables/history-schema)).
 Read down that column. Appends show up as writes. If you see `UPDATE`,
 `DELETE` or `MERGE` rows, something is rewriting your raw data after it
-landed. One caveat: history is kept for 30 days by default, so you are looking
+landed. Do not be fooled by `STREAMING UPDATE`: that is how a streaming load
+is logged, and in append mode it is still an append. One caveat: history is kept for 30 days by default, so you are looking
 at the last month, which is usually enough to catch a habit.
 
 No Delta? Open the load job instead and search it for `WHERE`. A filter in the
@@ -178,7 +179,7 @@ your problem this year. You may not need three layers at all. I made that case
 in
 [start with a warehouse, not a lakehouse](/work/2026-08-warehouse-or-lakehouse).
 
-## What to do with a fail
+## What do I do with a fail?
 
 Write down which checks failed and what you saw. That short list is a better
 brief than most requirement documents I get sent. If the fails are in the
