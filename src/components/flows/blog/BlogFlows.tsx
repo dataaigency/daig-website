@@ -1580,3 +1580,70 @@ export function LegitimateInterestGates() {
     </FlowPanel>
   )
 }
+
+/** Numbered probe marker for the layer check: outlined, so it does not read as a fault. */
+const probeMark = (cx: number, cy: number, n: number) => (
+  <g>
+    <circle cx={cx} cy={cy} r={9} fill={FK.NAVY} stroke={FK.SUB} strokeWidth={1.2} />
+    <text x={cx} y={cy + 3.5} fontSize={9.5} fontWeight={700} fill={FK.TEXT} fontFamily="var(--font-mono)" textAnchor="middle">{n}</text>
+  </g>
+)
+
+/** Five probes into a medallion flow: where each 3 minute check looks and what a pass is. */
+export function LayerCheckProbes() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const probe = (x: number, n: number, tool: string, pass: string) => (
+    <g>
+      {probeMark(x, 198, n)}
+      <text x={x} y={226} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="middle">{tool.toUpperCase()}</text>
+      <text x={x} y={244} fontSize={11.5} fill={FK.TEXT} fontFamily="var(--font-body)" textAnchor="middle">{pass}</text>
+    </g>
+  )
+  return (
+    <FlowPanel
+      caption="Five checks, each aimed at one spot in the flow. Three look inside a layer: is bronze append-only, does silver hold one row per key, does a metric have one home in gold. One looks for the shortcut that skips a layer, drawn in amber. One looks at the files the dashboard actually reads. Each takes about three minutes and ends in a pass or a fail."
+      minWidth={860}
+    >
+      <svg ref={ref} viewBox="0 0 1020 262" role="img" aria-label="Data flows left to right from Bronze to Silver to Gold to a dashboard. Five numbered probes mark where each check looks. Probe 1, under Bronze, uses describe history and passes when the table shows appends only. Probe 2, under Silver, groups by the key and passes with one row per customer. Probe 3, under Gold, queries the information schema and passes when revenue has one home. Probe 4 sits on an amber dashed shortcut that runs from Bronze straight to Gold, over Silver: the lineage graph passes when no arrow skips a layer. Probe 5, on the path from Gold to the dashboard, uses describe detail and passes when the table is not a heap of tiny files. Four or five passes means the layers are real." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="lc-arrow" />
+
+        <path id="lc-e0" d="M 190 136 L 268 136" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#lc-arrow)" />
+        <path id="lc-e1" d="M 430 136 L 508 136" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#lc-arrow)" />
+        <path id="lc-e2" d="M 670 136 L 828 136" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#lc-arrow)" />
+        <path id="lc-skip" d="M 110 110 C 110 44, 590 44, 590 108" fill="none" stroke={FK.AMBER} strokeWidth={1.5} strokeDasharray="5 5" markerEnd="url(#lc-arrow)" />
+        <EdgeLabel x={229} y={126} text="conform" />
+        <EdgeLabel x={469} y={126} text="model" />
+        <EdgeLabel x={720} y={126} text="reads" />
+
+        {drop(110, 162, 189)}
+        {drop(350, 162, 189)}
+        {drop(590, 162, 189)}
+        {drop(770, 136, 189)}
+
+        <FNode x={30} y={110} w={160} h={52} label="Bronze" sub="raw, as it arrived" chip="#C9884A" />
+        <FNode x={270} y={110} w={160} h={52} label="Silver" sub="one version of each thing" chip="#AFB9C8" />
+        <FNode x={510} y={110} w={160} h={52} label="Gold" sub="business-ready" chip="#E8B437" />
+        <FNode x={830} y={110} w={170} h={52} label="Dashboard" sub="one number, one source" stroke={FK.FLASH} />
+
+        <text x={350} y={20} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="middle">LINEAGE GRAPH</text>
+        <text x={350} y={38} fontSize={11.5} fill={FK.TEXT} fontFamily="var(--font-body)" textAnchor="middle">no arrow skips a layer</text>
+        {probeMark(350, 60, 4)}
+        <text x={610} y={72} fontSize={10.5} letterSpacing={0.8} fill={FK.AMBER} fontFamily="var(--font-mono)">THE SHORTCUT</text>
+
+        {probe(110, 1, 'describe history', 'appends only, no edits')}
+        {probe(350, 2, 'group by the key', 'one row per customer')}
+        {probe(590, 3, 'information_schema', 'one home for revenue')}
+        {probe(770, 5, 'describe detail', 'no heap of tiny files')}
+
+        <text x={915} y={226} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="middle">THE TALLY</text>
+        <text x={915} y={244} fontSize={11.5} fill={FK.TEXT} fontFamily="var(--font-body)" textAnchor="middle">4 or 5 passes: real layers</text>
+
+        <Dot path="lc-e0" dur={1.4} begin={0.2} />
+        <Dot path="lc-e1" dur={1.4} begin={0.9} />
+        <Dot path="lc-e2" dur={1.8} begin={1.6} />
+        <Dot path="lc-skip" dur={2.6} begin={0.6} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
