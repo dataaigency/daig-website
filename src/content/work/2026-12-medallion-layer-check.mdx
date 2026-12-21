@@ -1,0 +1,193 @@
+export const meta = {
+  title: 'Is your medallion architecture real? Check your own layers in 15 minutes',
+  date: '2026-12-21',
+  tags: ['medallion', 'lakehouse', 'dbt', 'delta lake'],
+  lang: 'en',
+  summary: 'Five checks of three minutes each, one per classic medallion mistake: is bronze still raw, does silver have one row per key, does each metric have one home, does anything skip a layer, and are the files big enough to read fast.',
+}
+
+import { LayerCheckProbes } from '../../components/flows/blog/BlogFlows'
+
+Everybody's lakehouse diagram shows bronze, silver and gold. The diagram proves
+nothing. Three folders with those names look identical on a slide to three
+layers that actually do their job.
+
+I wrote up
+[the five medallion mistakes I keep unpicking](/work/2026-08-medallion-mistakes)
+a few months ago. The question I got back most was the fair one: fine, but how
+do I know which of these I have? So here is the same list turned into a check
+you can run yourself. Five checks, about three minutes each, and each one ends
+in a plain pass or fail. You need read access to the platform and one coffee.
+
+<LayerCheckProbes />
+
+The commands below are for Delta tables, which covers Databricks and Microsoft
+Fabric, and for dbt. If you run BigQuery or plain SQL, every check has a
+version that works there too, and I point it out where it differs.
+
+## Check 1: is bronze still raw?
+
+Bronze exists so you can rebuild everything above it. That only works if
+nobody has edited it. Databricks describes the layer as holding the source
+data in its original state, appended to over time, so that you can
+[reprocess and audit later](https://docs.databricks.com/aws/en/lakehouse/medallion).
+
+Pick your most important bronze table and ask for its history:
+
+```sql
+DESCRIBE HISTORY bronze.orders;
+```
+
+Delta records every change to a table, and the `operation` column names what
+each one did
+([history schema](https://docs.databricks.com/aws/en/tables/history-schema)).
+Read down that column. Appends show up as writes. If you see `UPDATE`,
+`DELETE` or `MERGE` rows, something is rewriting your raw data after it
+landed. One caveat: history is kept for 30 days by default, so you are looking
+at the last month, which is usually enough to catch a habit.
+
+No Delta? Open the load job instead and search it for `WHERE`. A filter in the
+landing step is the same problem with less paperwork.
+
+**Pass:** appends only, and each row carries when it arrived and where from.
+
+## Check 2: does silver have one row per key?
+
+Silver is where you decide what a customer is. The quickest proof that
+somebody made that decision is that the key is unique. This runs anywhere:
+
+```sql
+SELECT customer_id, COUNT(*) AS n
+FROM silver.customers
+GROUP BY customer_id
+HAVING COUNT(*) > 1;
+```
+
+Zero rows back is a pass. Any rows back means silver is still carrying the
+source systems' disagreements, and every team downstream is resolving them in
+its own way.
+
+Then one follow-up that takes thirty seconds. Is that uniqueness tested, or
+did you just get lucky today? In dbt this is the `unique` and `not_null` pair
+on the key column, the two most basic
+[data tests](https://docs.getdbt.com/reference/resource-properties/data-tests)
+there are. No test means the next bad load will get through unnoticed.
+
+**Pass:** zero duplicates, and a test that would have told you otherwise.
+
+## Check 3: does each metric have one home?
+
+Gold goes wrong when every dashboard gets its own table and each table gets
+its own idea of revenue. You can count the damage without opening a single
+report. Ask the catalogue which gold tables carry a revenue column:
+
+```sql
+SELECT table_name, column_name
+FROM information_schema.columns
+WHERE table_schema = 'gold'
+  AND LOWER(column_name) LIKE '%revenue%';
+```
+
+On BigQuery, query `your_dataset.INFORMATION_SCHEMA.COLUMNS` and drop the
+schema filter. Swap `revenue` for whichever number causes the most arguments
+in your company. Margin and active customers are popular.
+
+One table is a pass. Several tables can still be a pass, if all of them are
+built from that one table. Open two of them and look. If each calculates the
+number from scratch, you have found the reason the Monday meeting starts with
+a debate about whose figure is right.
+
+**Pass:** one table defines the metric, and everything else reads from it.
+
+## Check 4: does anything skip a layer?
+
+Layers only help if each one reads from the layer directly beneath it. The
+urgent shortcut, gold reading bronze because the deadline was Friday, is what
+turns layers back into folders.
+
+In dbt you can list every model that reads a raw source directly. The
+`source:` selector and the `+1` suffix, which limits the selection to direct
+children, are both in dbt's
+[node selection docs](https://docs.getdbt.com/reference/node-selection/graph-operators):
+
+```bash
+dbt ls --select "source:your_source+1" --resource-type model
+```
+
+Every name in that list should be a staging model. A mart or a report model in
+there is a shortcut. If you want this checked on every run, dbt Labs publishes
+a package, [dbt_project_evaluator](https://github.com/dbt-labs/dbt-project-evaluator),
+with a rule for exactly this: it flags any model that joins a source and
+another model, which it reads as a missing staging model.
+
+No dbt? Open the lineage view your platform already has and look for one
+thing only: an arrow that jumps over a layer.
+
+**Pass:** no arrow skips a layer, or each one that does is written down with a
+name next to it.
+
+## Check 5: are the files big enough to read fast?
+
+This is the one nobody looks at until the dashboards are slow. A Delta table
+made of thousands of tiny files is slow to read, however good the model is.
+One command gives you both numbers you need:
+
+```sql
+DESCRIBE DETAIL gold.sales;
+```
+
+The result includes `numFiles` and `sizeInBytes`
+([table details](https://docs.databricks.com/aws/en/delta/table-details)).
+Divide the second by the first and you have the average file size. Microsoft's
+Fabric guidance aims for
+[128 MB to 1 GB per file, depending on table size](https://learn.microsoft.com/en-us/fabric/fundamentals/table-maintenance-optimization).
+If your average is a few megabytes on a table of several gigabytes, nobody is
+compacting it. A small table with small files is fine. The ratio is what
+matters, not the absolute number.
+
+While you are there, run `DESCRIBE HISTORY` on the same table and look for an
+`OPTIMIZE` row. Compaction shows up in the history under that name. No such
+row in the last month means no maintenance in the last month.
+
+BigQuery manages the files for you, so the check changes shape: is your
+biggest table partitioned, and do the dashboard queries filter on that
+partition? If not, you pay for a full scan every refresh, which is
+[how surprise bills start](/work/2026-11-bigquery-surprise-bill-guardrails).
+
+**Pass:** an average file size in the range above on your large tables, and
+proof that compaction ran recently.
+
+## How do I read my score?
+
+Count the passes.
+
+- **Four or five.** You have layers. Fix the miss and get on with your week.
+- **Three.** Normal for a platform that grew under deadline pressure. The
+  order to fix things in is the order of the checks, because each layer
+  inherits the problems of the one before it.
+- **Two or fewer.** You have three folders. That is not a disaster, and it is
+  rarely a reason to rebuild. It usually means silver was skipped in spirit,
+  and that is where the work goes.
+
+One honest limit. These checks tell you whether the mechanism is in place.
+They cannot tell you whether your definition of a customer is the right one.
+That takes a conversation with the people who use the number, not a query.
+
+And if you are a team of five with one source system, failing check 5 is not
+your problem this year. You may not need three layers at all. I made that case
+in
+[start with a warehouse, not a lakehouse](/work/2026-08-warehouse-or-lakehouse).
+
+## What to do with a fail
+
+Write down which checks failed and what you saw. That short list is a better
+brief than most requirement documents I get sent. If the fails are in the
+layers themselves, that is
+[lakehouse architecture](/services/lakehouse-architecture) work. If the layers
+hold and it is the testing and maintenance between them that is missing, that
+is [automation and DataOps](/services/automation-dataops).
+
+Bring your five answers to a call and ask me anything about them. You will
+leave the free 30 minutes with an answer or a clear next step.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6)
