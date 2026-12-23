@@ -182,11 +182,24 @@
     "label": "What we build",
     "title": "Four things, done properly.",
     "sub": "Each one comes with a diagram you can read without a data background. What you see drawn here is what gets built, tested, documented and handed over.",
+    "homeSub": "Take one, or chain all four. Each card says what it is, what you get and what it runs on. The tools come last on purpose.",
+    "getLabel": "What you get",
+    "stackLabel": "Built with",
     "cta": "See all services",
     "readMore": "Read more",
     "items": [
       {
         "title": "Lakehouse architecture",
+        "what": "One governed home for all your company data, so every report, dashboard and model reads the same numbers.",
+        "get": "Revenue means the same thing in every meeting. The design is written down in plain language, so your own team can run it.",
+        "stack": [
+          "Microsoft Fabric",
+          "BigQuery",
+          "Purview",
+          "Dataplex",
+          "Delta",
+          "Iceberg"
+        ],
         "desc": "One governed source of truth your teams can build on. Delivered as a production-grade lakehouse in Fabric or GCP, with semantic layer, medallion design and governance in Purview or Dataplex from day one.",
         "outcomes": [
           "One source of truth your teams trust",
@@ -196,6 +209,14 @@
       },
       {
         "title": "Automation & DataOps",
+        "what": "Pipelines that collect, clean and test your data on a schedule, so nobody has to do it by hand every Monday.",
+        "get": "Your analysts get their week back. When something breaks, an engineer hears about it before your stakeholders do.",
+        "stack": [
+          "dbt",
+          "Airflow",
+          "Fabric pipelines",
+          "BigQuery"
+        ],
         "desc": "Data that is fresh, tested and ready when your team sits down. Built with dbt on BigQuery or Fabric, orchestrated with Airflow or Fabric pipelines, monitored so quality issues surface before your stakeholders do.",
         "outcomes": [
           "Analysts stop cleaning, start analyzing",
@@ -205,6 +226,14 @@
       },
       {
         "title": "AI-ready data & MLOps",
+        "what": "Data prepared so a model, an AI assistant or an analyst can use it as it is, with every number traceable to its source.",
+        "get": "Machine learning starts with training, not with months of wrangling. The same numbers feed your dashboards, so there is no second stack to look after.",
+        "stack": [
+          "BigQuery",
+          "Microsoft Fabric",
+          "Vertex AI",
+          "Power BI"
+        ],
         "desc": "Your ML and BI work starts on day one instead of after months of wrangling. Feature stores, training sets and analytics layers, built with lineage so every number can be traced.",
         "outcomes": [
           "ML-ready features without the scramble",
@@ -214,6 +243,13 @@
       },
       {
         "title": "AI governance & LLMOps",
+        "what": "A controlled route from AI pilot to production, one use case at a time, with access control, logging and human sign-off.",
+        "get": "You find out which AI earns its keep before you scale it. The logs and evaluations are also useful groundwork for the EU AI Act.",
+        "stack": [
+          "Azure AI Foundry",
+          "Vertex AI",
+          "Your existing stack"
+        ],
         "desc": "AI that reaches production and earns its keep. A phased rollout with security, access control and evaluation built in, whether it runs on Azure AI Foundry or the stack you already have.",
         "outcomes": [
           "A phased roadmap, not a vibe-coded strategy",
@@ -222,7 +258,41 @@
         ]
       }
     ],
-    "more": "Learn more"
+    "more": "Learn more",
+    "tech": {
+      "title": "Microsoft or Google? Either works.",
+      "sub": "You keep the cloud you already pay for. The design stays the same, only the names on the boxes change.",
+      "tableLabel": "The technology we work with, on Microsoft and on Google Cloud",
+      "columns": [
+        "The job",
+        "On Microsoft",
+        "On Google Cloud"
+      ],
+      "rows": [
+        {
+          "job": "Store and model",
+          "microsoft": "Microsoft Fabric",
+          "google": "BigQuery"
+        },
+        {
+          "job": "Schedule",
+          "microsoft": "Fabric pipelines",
+          "google": "Airflow"
+        },
+        {
+          "job": "Govern",
+          "microsoft": "Purview",
+          "google": "Dataplex"
+        },
+        {
+          "job": "Run AI",
+          "microsoft": "Azure AI Foundry",
+          "google": "Vertex AI"
+        }
+      ],
+      "bothLabel": "On both",
+      "both": "dbt for tested transformations, Power BI for dashboards, and all of the code in repositories you own."
+    }
   },
   "servicePages": {
     "eyebrow": "Service",

@@ -31,14 +31,39 @@
 .svc { padding-block: 64px; }
 .svc__head { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
 .svc__logo { width: 130px; height: 130px; flex-shrink: 0; }
-.svc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 28px; }
-.svc__card { background: var(--white); border: 1px solid var(--paper-line); border-radius: 6px; padding: 22px; }
+.svc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.svc__card { background: var(--white); border: 1px solid var(--paper-line); border-radius: 6px; padding: 24px; position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
 .svc__card:hover { border-color: var(--flash); }
-.svc__card--link { display: block; text-decoration: none; color: inherit; height: 100%; }
+/* the title link stretches over the whole card, so the card is clickable
+   while screen readers only hear the service name */
+.svc__link { color: inherit; text-decoration: none; }
+.svc__link::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
+.svc__link:focus-visible { outline: none; }
+.svc__link:focus-visible::after { outline: 2px solid var(--navy-deep); outline-offset: 2px; }
 .svc__more { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--navy-deep); border-bottom: 2px solid var(--flash); padding-bottom: 1px; }
 .svc__index { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: var(--graphite); margin-bottom: 10px; }
-.svc__card h3 { font-size: 17px; margin: 12px 0 8px; }
-.svc__card p { font-size: 14px; color: var(--graphite); margin: 0; }
+.svc__card h3 { font-size: 20px; margin: 12px 0 8px; }
+.svc__card p { font-size: 14.5px; color: var(--graphite); margin: 0; }
+.svc__card .svc__label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 4px; }
+.svc__card .svc__get { color: var(--navy-deep); font-weight: 500; }
+.svc__foot { margin-top: auto; }
+.svc__stack { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; }
+.svc__stack li { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--navy-deep); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 2px 8px; }
+
+/* same design, two clouds */
+.tech { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 40px; margin-top: 40px; }
+.tech__title { font-size: 20px; }
+.tech__sub { font-size: 14.5px; margin: 10px 0 0; }
+.tech__table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.tech__table th, .tech__table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--paper-line); vertical-align: top; }
+.tech__table thead th { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-bottom: 2px solid var(--navy-deep); }
+.tech__table tbody th { font-weight: 400; }
+.tech__table td { font-family: var(--font-mono); font-size: 13px; color: var(--navy-deep); }
+.tech__both { font-size: 14px; margin: 12px 0 0; }
+.tech__both strong { color: var(--navy-deep); }
+@media (max-width: 760px) {
+  .svc__grid, .tech { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* what you keep: sample deliverables */
 .hand { padding: 64px 0 60px; }
