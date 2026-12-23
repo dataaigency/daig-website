@@ -5,7 +5,7 @@ import { LakehouseFlow, PipelinesFlow, AiDataFlow, GovernanceFlow } from './comp
 import AboutFlow from './components/flows/AboutFlow'
 import WorkFlow from './components/flows/WorkFlow'
 import ProblemChain from './components/flows/ProblemChain'
-import { AuditStackMap, MedallionMistakesMap, SurfPipeline, WarehouseVsLakehouse, AiActTimeline, PowerBiLicensingCliff, RagSheetMusic, MarkingRunway, DataResidencyFork, AvalancheConfidenceFork, LlmMenuFork, PlatformMeteringFork, SharedFormFork, AgentIncidentFork, VertexGdprGates } from './components/flows/blog/BlogFlows'
+import { AuditStackMap, MedallionMistakesMap, SurfPipeline, WarehouseVsLakehouse, AiActTimeline, PowerBiLicensingCliff, RagSheetMusic, MarkingRunway, DataResidencyFork, AvalancheConfidenceFork, LlmMenuFork, PlatformMeteringFork, SharedFormFork, AgentIncidentFork, TideTableVsKpi, LiteracyTrail, SimpleStackTripwires, WindWindowGates, PilotProductionGap, BigQueryLocationLock, EvalSetFork, FabricGdprSplit, SlotsBreakEvenGate, PseudonymKeyFork, TransformRunnerFork, CloudExitToll, QueryGuardrailGates, EditOrGenerateGate, ConsultantOrChecklist, RecordStillAnswers, RentOrHireCrossover, LegitimateInterestGates, LayerCheckProbes, ProcessorSealScope, VertexGdprGates } from './components/flows/blog/BlogFlows'
 
 /** Server-render every flow diagram to markup so scripts/export-diagrams.mjs
  *  can extract standalone SVG files into assets/diagrams/. */
@@ -34,6 +34,26 @@ export function renderAll(): Record<string, string> {
     'blogs/shared-form-fork': <SharedFormFork />,
     'blogs/agent-incident-fork': <AgentIncidentFork />,
     'blogs/vertex-gdpr-gates': <VertexGdprGates />,
+    'blogs/tide-table-vs-kpi': <TideTableVsKpi />,
+    'blogs/literacy-trail': <LiteracyTrail />,
+    'blogs/simple-stack-tripwires': <SimpleStackTripwires />,
+    'blogs/wind-window-gates': <WindWindowGates />,
+    'blogs/pilot-production-gap': <PilotProductionGap />,
+    'blogs/bigquery-location-lock': <BigQueryLocationLock />,
+    'blogs/eval-set-fork': <EvalSetFork />,
+    'blogs/fabric-gdpr-split': <FabricGdprSplit />,
+    'blogs/slots-break-even-gate': <SlotsBreakEvenGate />,
+    'blogs/pseudonym-key-fork': <PseudonymKeyFork />,
+    'blogs/transform-runner-fork': <TransformRunnerFork />,
+    'blogs/cloud-exit-toll': <CloudExitToll />,
+    'blogs/query-guardrail-gates': <QueryGuardrailGates />,
+    'blogs/edit-or-generate-gate': <EditOrGenerateGate />,
+    'blogs/consultant-or-checklist': <ConsultantOrChecklist />,
+    'blogs/record-still-answers': <RecordStillAnswers />,
+    'blogs/rent-or-hire-crossover': <RentOrHireCrossover />,
+    'blogs/legitimate-interest-gates': <LegitimateInterestGates />,
+    'blogs/layer-check-probes': <LayerCheckProbes />,
+    'blogs/processor-seal-scope': <ProcessorSealScope />,
   }
   return Object.fromEntries(Object.entries(items).map(([name, el]) => [name, renderToStaticMarkup(el)]))
 }
