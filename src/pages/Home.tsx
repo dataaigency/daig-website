@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import Link from '../components/SiteLink'
 import StripeBand from '../components/StripeBand'
 import ClientMarquee from '../components/ClientMarquee'
 import Reveal from '../components/Reveal'
@@ -8,6 +8,7 @@ import Handover from '../components/Handover'
 import ProblemChain from '../components/flows/ProblemChain'
 import { SERVICE_PAGES } from './ServiceDetail'
 import { IconLayers, IconPipeline, IconChart, IconShield } from '../components/icons'
+import { getPosts, formatPostDate } from '../lib/posts'
 import { LINKS } from '../links'
 import './home.css'
 
@@ -20,6 +21,7 @@ export default function Home() {
   const services = t('services.items', { returnObjects: true }) as ServiceItem[]
   const techColumns = t('services.tech.columns', { returnObjects: true }) as string[]
   const techRows = t('services.tech.rows', { returnObjects: true }) as TechRow[]
+  const latest = getPosts().slice(0, 3)
   return (
     <>
       <section className="hero dark">
@@ -34,7 +36,7 @@ export default function Home() {
             </div>
             <p className="hero__note">{t('hero.note')}</p>
           </div>
-          <img className="hero__logo" src="/logo-white.png" alt="" width={300} height={300} />
+          <img className="hero__logo" src="/logo-white-600.webp" alt="" width={300} height={300} />
         </div>
       </section>
       <StripeBand variant="cut-exit" />
@@ -68,9 +70,9 @@ export default function Home() {
       <section className="svc container">
         <Reveal>
           <div className="svc__head">
-            <img className="svc__logo" src="/logo-full.png" alt="Data Aigency logo" />
+            <img className="svc__logo" src="/logo-full-260.webp" alt="" width={130} height={130} loading="lazy" />
             <div>
-              <p className="eyebrow">{t('services.label')}</p>
+              <p className="eyebrow">{t('services.homeLabel')}</p>
               <h2 style={{ fontSize: 30, marginTop: 8 }}>{t('services.title')}</h2>
               <p style={{ marginTop: 10, maxWidth: 560, color: 'var(--graphite)', fontSize: 14.5 }}>{t('services.homeSub')}</p>
             </div>
@@ -125,6 +127,12 @@ export default function Home() {
             </div>
           </div>
         </Reveal>
+        <Reveal>
+          <div className="tech">
+            <h3 className="tech__title">{t('services.europe.title')}</h3>
+            <p className="tech__europe">{t('services.europe.body')}</p>
+          </div>
+        </Reveal>
         <p style={{ marginTop: 20 }}><Link to="/services">{t('services.cta')} →</Link></p>
       </section>
 
@@ -132,6 +140,23 @@ export default function Home() {
       <Handover />
       <StripeBand variant="cut-exit" />
 
+      <section className="reading container">
+        <Reveal>
+          <p className="eyebrow">{t('reading.label')}</p>
+          <h2 style={{ fontSize: 30, marginTop: 12 }}>{t('reading.title')}</h2>
+          <ul className="reading__list">
+            {latest.map((p) => (
+              <li key={p.slug}>
+                <time dateTime={p.date}>{formatPostDate(p.date)}</time>
+                <Link to={`/work/${p.slug}`}>{p.title}</Link>
+              </li>
+            ))}
+          </ul>
+          <p style={{ marginTop: 20 }}><Link to="/work">{t('reading.cta')} →</Link></p>
+        </Reveal>
+      </section>
+
+      <StripeBand variant="stripes" />
       <section className="process container">
         <Reveal>
           <p className="eyebrow">{t('process.label')}</p>

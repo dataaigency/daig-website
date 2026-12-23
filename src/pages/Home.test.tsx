@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import '../i18n'
+import { getPosts } from '../lib/posts'
 import Home from './Home'
 
 test('home renders hero, four services, process CTA', () => {
@@ -26,10 +27,18 @@ test('each service card shows outcome and stack, and links to its service page',
   ]
   for (const [name, href, tool] of expected) {
     const link = screen.getByRole('link', { name })
-    expect(link).toHaveAttribute('href', href)
+    expect(link).toHaveAttribute('href', `${href}/`)
     const card = within(link.closest('article')!)
     expect(card.getByText('What you get')).toBeInTheDocument()
     expect(card.getByText(tool)).toBeInTheDocument()
+  }
+})
+
+test('home names the markets, languages and GDPR, and links the three latest posts', () => {
+  render(<MemoryRouter><Home /></MemoryRouter>)
+  expect(screen.getByText(/Belgium, the Netherlands, France, Germany, Spain, Portugal/)).toHaveTextContent(/GDPR/)
+  for (const post of getPosts().slice(0, 3)) {
+    expect(screen.getByRole('link', { name: post.title })).toHaveAttribute('href', `/work/${post.slug}/`)
   }
 })
 

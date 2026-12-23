@@ -61,6 +61,7 @@
 .tech__table td { font-family: var(--font-mono); font-size: 13px; color: var(--navy-deep); }
 .tech__both { font-size: 14px; margin: 12px 0 0; }
 .tech__both strong { color: var(--navy-deep); }
+.tech__europe { font-size: 14.5px; margin: 0; max-width: 620px; }
 @media (max-width: 760px) {
   .svc__grid, .tech { grid-template-columns: minmax(0, 1fr); }
 }
@@ -80,6 +81,15 @@
 .hand__alert { color: #E8B437; font-size: 10.5px; padding: 6px 0 2px 19px; }
 .hand__tree { background: #0B1C4E; border-radius: 4px; margin-top: 12px; padding: 10px 12px; font-family: var(--font-mono); font-size: 10.5px; line-height: 1.7; color: var(--frost); }
 .hand__cap { font-size: 12.5px; color: var(--frost); margin: 10px 0 0; line-height: 1.55; }
+
+/* latest posts, one line each */
+.reading { padding-block: 56px; }
+.reading__list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--navy-deep); }
+.reading__list li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--paper-line); }
+.reading__list time { font-family: var(--font-mono); font-size: 12px; }
+.reading__list a { font-family: var(--font-display); font-size: 16px; font-weight: 700; line-height: 1.35; text-decoration: none; }
+.reading__list a:hover { text-decoration: underline; text-decoration-color: var(--flash); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 560px) { .reading__list li { grid-template-columns: minmax(0, 1fr); } }
 
 .process { padding-block: 56px 88px; }
 .process h2 { font-size: clamp(24px, 3.5vw, 30px); max-width: 620px; margin: 12px 0 24px; }

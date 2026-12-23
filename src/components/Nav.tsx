@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import Link from './SiteLink'
 import { useTranslation } from 'react-i18next'
 import Wordmark from './Wordmark'
 import { LINKS } from '../links'
@@ -9,7 +9,7 @@ export default function Nav() {
     <header className="container">
       <nav className="nav">
         <Link className="nav__brand" to="/" aria-label="Data Aigency home">
-          <img src="/logo-mark.png" alt="" width={28} height={28} />
+          <img src="/logo-mark-84.webp" alt="" width={28} height={28} />
           <Wordmark size={14} />
         </Link>
         <div className="nav__links">

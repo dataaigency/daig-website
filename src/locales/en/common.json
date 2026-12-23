@@ -7,7 +7,7 @@
     "cta": "Free intake call"
   },
   "hero": {
-    "eyebrow": "Data architecture studio",
+    "eyebrow": "Data & AI consultancy for Europe",
     "title": "From chaos to clarity.",
     "sub": "One source of truth your whole team trusts, and analysts who get their week back. Built properly, documented fully, handed over completely. AI where it earns its place, governed from day one.",
     "cta": "Book a free intake call",
@@ -180,7 +180,9 @@
   },
   "services": {
     "label": "What we build",
+    "homeLabel": "Data & AI consulting services",
     "title": "Four things, done properly.",
+    "pageTitle": "Data and AI consulting, done properly.",
     "sub": "Each one comes with a diagram you can read without a data background. What you see drawn here is what gets built, tested, documented and handed over.",
     "homeSub": "Take one, or chain all four. Each card says what it is, what you get and what it runs on. The tools come last on purpose.",
     "getLabel": "What you get",
@@ -292,14 +294,18 @@
       ],
       "bothLabel": "On both",
       "both": "dbt for tested transformations, Power BI for dashboards, and all of the code in repositories you own."
+    },
+    "europe": {
+      "title": "Made for Europe, in your language.",
+      "body": "We work remotely with teams in Belgium, the Netherlands, France, Germany, Spain, Portugal and the rest of the EU. Talk to us in English, Dutch, French, German, Spanish or Portuguese. GDPR is part of the design from the first table, not a form at the end."
     }
   },
   "servicePages": {
-    "eyebrow": "Service",
     "builtTitle": "What gets built",
     "teamTitle": "How it works in your team",
     "relatedTitle": "Related reading",
     "lakehouse": {
+      "eyebrow": "Microsoft Fabric & BigQuery consulting",
       "title": "Lakehouse architecture",
       "lede": "Most teams do not have a data problem. They have five copies of the same number and no way to say which one is right. A lakehouse gives you a single source of truth: one governed place where every report, dashboard and model reads the same data. It does the work of a data warehouse and a data lake in one platform, without locking you into either.",
       "built": [
@@ -310,6 +316,7 @@
       "team": "I work embedded in your team, end to end. The person on the intake call is the person who designs, builds and hands over, so nothing gets lost between a sales deck and a delivery team. You see progress weekly in your own repositories, decisions are written down as they are made, and I add value where your team needs it most: sometimes that is architecture, sometimes it is walking your analysts through the new platform. At handover you get the code, the docs, the runbooks and the keys, and your team runs it."
     },
     "dataops": {
+      "eyebrow": "dbt & data pipeline consulting",
       "title": "Automation & DataOps",
       "lede": "Every hour an analyst spends fixing a broken export is an hour not spent answering a business question. Automation and DataOps replaces the manual routine with pipelines that run on a schedule, test themselves and tell an engineer when something is off. The result is automated reporting your team can trust: data that is fresh and checked before anyone sits down in the morning.",
       "built": [
@@ -320,6 +327,7 @@
       "team": "I work embedded in your team, end to end. The pipelines are built in your repositories, reviewed with your engineers if you have them, and documented with runbooks if you do not. You see the first automated reports early, then coverage widens source by source. At handover your team owns a system it can read, run and extend: every schedule, test and alert is written down, and nothing depends on me being around."
     },
     "mlops": {
+      "eyebrow": "Data engineering for AI",
       "title": "AI-ready data & MLOps",
       "lede": "Most AI projects do not fail on the model. They fail months earlier, on data that was never ready for it. AI-ready data means your tables are clean, documented, traceable and structured so a model or an analyst can use them on day one. This service builds that layer, plus the MLOps plumbing around it, so machine learning starts with training instead of wrangling.",
       "built": [
@@ -330,12 +338,13 @@
       "team": "I work embedded in your team, end to end. If you have data scientists, they get a platform where experiments are reproducible and shipping a model is a pipeline, not a ceremony. If you do not, we scope which use cases justify machine learning at all and make the data AI-ready so the option is real when you want it. Either way the work lands in your repositories with docs and runbooks, and the handover leaves your team in control."
     },
     "llmops": {
+      "eyebrow": "EU AI Act & AI in production",
       "title": "AI governance & LLMOps",
       "lede": "Getting an AI pilot to work is easy. Getting AI into production, where it touches real customers and real data, is where most efforts stall. AI governance and LLMOps is the discipline that gets you across: one use case at a time, measured before it scales, with security, access control and human sign-off designed in rather than bolted on.",
       "built": [
         "The roadmap is phased on purpose. Each use case is evaluated against a baseline before it goes live and measured after, so scaling decisions rest on evidence instead of enthusiasm. Whether it runs on Azure AI Foundry or the stack you already have, every AI system sits on the same rail: access control, audit logging and a human in the loop where it matters.",
         "Security is designed in from the first prompt. Models only see the data the asking user is allowed to see, every interaction is logged, and evaluation runs continuously rather than once at launch. An answer from an AI system ends up as governed as a number on a dashboard.",
-        "This is also how you get ready for the EU AI Act. The Act is already in force and its obligations arrive in phases: the bans and AI literacy duties have applied since early 2025, the rules for general-purpose models since August 2025, and the bulk of the high-risk requirements are phasing in now. The practices above, an inventory of your AI systems, logging, human oversight and documented evaluation, are exactly what the Act expects. Building them now is cheaper than retrofitting them under a deadline."
+        "This is also how you get ready for the EU AI Act. The Act is already in force and its obligations arrive in phases: the bans and AI literacy duties have applied since early 2025, the rules for general-purpose models since August 2025, the transparency duties since August 2026, and the high-risk requirements follow from December 2027. The practices above, an inventory of your AI systems, logging, human oversight and documented evaluation, are exactly what the Act expects. Building them now is cheaper than retrofitting them under a deadline."
       ],
       "team": "I work embedded in your team, end to end. We pick the first use case together, usually something small with a clear owner and a measurable outcome, and take it to production on the governed rail. Your team learns the pattern by shipping with me, not from a slide deck. The evaluation harness, the policies and the documentation all land in your repositories, so use case two is faster than use case one and does not need me."
     }
@@ -370,6 +379,11 @@
     ],
     "cap3": "Runbooks and keys, in repositories you own from the first commit."
   },
+  "reading": {
+    "label": "Data, AI and GDPR, explained",
+    "title": "Straight answers, written down.",
+    "cta": "Read all articles"
+  },
   "process": {
     "label": "No black boxes",
     "title": "Audit, design, build, handover. You keep the keys and the docs.",
@@ -377,6 +391,7 @@
     "note": "Ask any question. 30 minutes, no deck, no obligations. You leave with an answer or a clear next step."
   },
   "about": {
+    "eyebrow": "Vadim Lucas, data & AI architect",
     "title": "Senior hands, end to end.",
     "body1": "Data Aigency is the remote data and AI practice of Vadim Lucas, working with teams across the EU in English, Dutch, French, German, Spanish and Portuguese. Every engagement is led by the person you meet on the first call, and scales with a trusted network of data, MLOps, DevOps and IT professionals when a project needs more hands. You get the reach of a team with the accountability of one name. Every diagram on this site is drawn the way your documentation will be written: so anyone on your team can read it.",
     "body2": "You keep everything. The platform lives in your repositories from the first commit, your tables sit in open formats like Delta and Iceberg, and every decision is written down. Scope, timeline and costs are agreed up front, and the engagement ends with a full handover: code, docs, runbooks and keys. What we build together is yours to run, extend and own.",
@@ -404,7 +419,7 @@
     }
   },
   "work": {
-    "label": "Case studies and notes",
+    "label": "Data, AI and GDPR, explained",
     "title": "Work & writing",
     "empty": "First case study coming soon.",
     "notFoundPost": "That post doesn't exist.",

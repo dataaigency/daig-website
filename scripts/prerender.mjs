@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -10,7 +10,15 @@ const { render, allRoutes, metaFor, postsByRoute, SITE_URL, BRAND, LINKS } = awa
 const template = readFileSync(join(dist, 'index.html'), 'utf-8')
 const routes = allRoutes()
 const posts = postsByRoute()
-const buildDate = new Date().toISOString().slice(0, 10)
+
+// Preload the two fonts every page uses above the fold (Latin subset only), so
+// text does not wait for the CSS to be parsed. File names are hashed per build.
+const assets = readdirSync(join(dist, 'assets'))
+const fontPreloads = ['space-grotesk-latin-wght-normal', 'hanken-grotesk-latin-wght-normal'].map((name) => {
+  const file = assets.find((f) => f.startsWith(`${name}-`) && f.endsWith('.woff2'))
+  if (!file) throw new Error(`font to preload not found in dist/assets: ${name}`)
+  return `<link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin />`
+})
 
 // GitHub Pages 301s /services -> /services/, so canonical/og:url/sitemap URLs
 // carry the trailing slash for non-root routes; root stays bare SITE_URL.
@@ -49,17 +57,67 @@ const SERVICES = [
   { name: 'AI governance & LLMOps', route: '/services/ai-governance-llmops' },
 ]
 
-const organization = () => ({
-  '@context': 'https://schema.org',
+const KNOWS_ABOUT = [
+  'Data engineering',
+  'Data architecture',
+  'Lakehouse architecture',
+  'Medallion architecture',
+  'Microsoft Fabric',
+  'Google BigQuery',
+  'dbt',
+  'Apache Airflow',
+  'Power BI',
+  'Microsoft Purview',
+  'Google Cloud Dataplex',
+  'Azure AI Foundry',
+  'Vertex AI',
+  'Delta Lake',
+  'Apache Iceberg',
+  'DataOps',
+  'MLOps',
+  'LLMOps',
+  'Data governance',
+  'AI governance',
+  'EU AI Act',
+  'GDPR',
+]
+
+// Every page is parsed on its own, so references carry a name and url next to
+// the @id instead of pointing at a node that only exists on another page.
+const ORG_REF = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: BRAND,
   url: SITE_URL,
   logo: `${SITE_URL}/logo-full.png`,
+}
+const PERSON_REF = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/about/#person`,
+  name: 'Vadim Lucas',
+  url: canonicalUrl('/about'),
+  sameAs: SAME_AS,
+}
+
+const website = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: BRAND,
+  url: SITE_URL,
+  inLanguage: 'en',
+  publisher: { '@id': `${SITE_URL}/#organization` },
+})
+
+const organization = () => ({
+  '@context': 'https://schema.org',
+  ...ORG_REF,
   image: `${SITE_URL}/og-image.png`,
   description: metaFor('/').description,
-  founder: { '@type': 'Person', name: 'Vadim Lucas', url: LINKS.linkedin },
+  founder: PERSON_REF,
   areaServed: AREA_SERVED,
+  knowsLanguage: LANGUAGES,
+  knowsAbout: KNOWS_ABOUT,
   sameAs: SAME_AS,
 })
 
@@ -71,56 +129,57 @@ const professionalService = () => ({
   url: SITE_URL,
   logo: `${SITE_URL}/logo-full.png`,
   image: `${SITE_URL}/og-image.png`,
-  description: metaFor('/services').description,
-  parentOrganization: { '@id': `${SITE_URL}/#organization` },
-  founder: { '@type': 'Person', name: 'Vadim Lucas', url: LINKS.linkedin },
+  description: metaFor('/').description,
+  parentOrganization: ORG_REF,
+  founder: PERSON_REF,
   areaServed: AREA_SERVED,
-  availableLanguage: LANGUAGES,
+  knowsLanguage: LANGUAGES,
   sameAs: SAME_AS,
-  knowsAbout: [
-    'Data architecture',
-    'Lakehouse architecture',
-    'Microsoft Fabric',
-    'Google BigQuery',
-    'dbt',
-    'Data governance',
-    'AI adoption',
-    'AI governance',
-  ],
-})
-
-const homeStructuredData = () => [organization(), professionalService()]
-
-// Same entity as on the home page (same @id), with the catalog of the four
-// service pages attached where the services actually live.
-const servicesStructuredData = () => ({
-  ...professionalService(),
-  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl('/services') },
+  knowsAbout: KNOWS_ABOUT,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Data and AI consulting services',
-    itemListElement: SERVICES.map((service) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: service.name,
-        url: canonicalUrl(service.route),
-        provider: { '@id': `${SITE_URL}/#organization` },
-      },
-    })),
+    itemListElement: SERVICES.map((service) => ({ '@type': 'Offer', itemOffered: serviceNode(service) })),
   },
 })
 
+const serviceNode = (service) => ({
+  '@type': 'Service',
+  '@id': `${canonicalUrl(service.route)}#service`,
+  name: service.name,
+  serviceType: service.name,
+  description: metaFor(service.route).description,
+  url: canonicalUrl(service.route),
+  provider: ORG_REF,
+  areaServed: AREA_SERVED,
+})
+
+const homeStructuredData = () => [website(), organization(), professionalService()]
+
+const breadcrumbs = (...trail) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ...trail].map(([name, route], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: canonicalUrl(route),
+  })),
+})
+
+const serviceStructuredData = (service) => [
+  { '@context': 'https://schema.org', ...serviceNode(service) },
+  breadcrumbs(['Services', '/services'], [service.name, service.route]),
+]
+
 const aboutStructuredData = () => ({
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `${SITE_URL}/about/#person`,
-  name: 'Vadim Lucas',
-  url: canonicalUrl('/about'),
+  ...PERSON_REF,
+  image: `${SITE_URL}/vadim-headshot.jpg`,
   jobTitle: 'Data & AI architect',
-  worksFor: { '@id': `${SITE_URL}/#organization` },
+  worksFor: ORG_REF,
   knowsLanguage: LANGUAGES,
-  sameAs: SAME_AS,
+  knowsAbout: KNOWS_ABOUT,
 })
 
 const postStructuredData = (route, post) => ({
@@ -135,26 +194,21 @@ const postStructuredData = (route, post) => ({
   url: canonicalUrl(route),
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl(route) },
   image: `${SITE_URL}/og-image.png`,
-  author: { '@type': 'Person', name: 'Vadim Lucas', url: LINKS.linkedin },
-  publisher: { '@id': `${SITE_URL}/#organization` },
-})
-
-const postBreadcrumbs = (route, post) => ({
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: 'Work', item: canonicalUrl('/work') },
-    { '@type': 'ListItem', position: 3, name: post.title, item: canonicalUrl(route) },
-  ],
+  author: PERSON_REF,
+  publisher: ORG_REF,
 })
 
 for (const route of routes) {
   const meta = metaFor(route)
   const post = posts[route]
+  const service = SERVICES.find((s) => s.route === route)
   const head = [
+    ...fontPreloads,
+    `<meta name="robots" content="index, follow, max-image-preview:large" />`,
     `<meta name="description" content="${escapeAttr(meta.description)}" />`,
-    `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,
+    `<meta property="og:site_name" content="${BRAND}" />`,
+    `<meta property="og:locale" content="en_GB" />`,
+    `<meta property="og:title" content="${escapeAttr(post?.title ?? meta.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
     `<meta property="og:type" content="${post ? 'article' : 'website'}" />`,
     ...(post
@@ -164,14 +218,17 @@ for (const route of routes) {
     `<meta property="og:image" content="${SITE_URL}/og-image.png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${BRAND}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<link rel="canonical" href="${canonicalUrl(route)}" />`,
     ...(route === '/' ? homeStructuredData().map(jsonLd) : []),
-    ...(route === '/services' ? [jsonLd(servicesStructuredData())] : []),
+    ...(route === '/services' ? [professionalService(), breadcrumbs(['Services', '/services'])].map(jsonLd) : []),
+    ...(service ? serviceStructuredData(service).map(jsonLd) : []),
     ...(route === '/about' ? [jsonLd(aboutStructuredData())] : []),
-    ...(post ? [jsonLd(postStructuredData(route, post)), jsonLd(postBreadcrumbs(route, post))] : []),
+    ...(post ? [jsonLd(postStructuredData(route, post)), jsonLd(breadcrumbs(['Work', '/work'], [post.title, route]))] : []),
   ].join('\n    ')
   const html = template
+    .replace('<html lang="en">', () => `<html lang="${escapeAttr(post?.lang ?? 'en')}">`)
     .replace('<!--app-head-->', () => head)
     .replace(/<title>.*?<\/title>/, () => `<title>${escapeText(meta.title)}</title>`)
     .replace('<!--app-html-->', () => render(route))
@@ -192,14 +249,19 @@ const notFound = template
   .replace(/<title>.*?<\/title>/, () => `<title>${escapeText(notFoundTitle)}</title>`)
 writeFileSync(join(dist, '404.html'), notFound)
 
-const lastmodFor = (route) => posts[route]?.date ?? buildDate
+// lastmod only where the date is real: posts, and the pages that list the newest
+// ones. Stamping every static page with the build date on each deploy teaches
+// Google to ignore the field, so those pages simply leave it out.
+const newestPost = Object.values(posts).map((p) => p.date).sort().at(-1)
+const lastmodFor = (route) =>
+  posts[route]?.date ?? (route === '/' || route === '/work' || route.startsWith('/work/page/') ? newestPost : undefined)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
-  .map(
-    (r) =>
-      `  <url><loc>${canonicalUrl(r)}</loc><lastmod>${escapeText(lastmodFor(r))}</lastmod></url>`,
-  )
+  .map((r) => {
+    const lastmod = lastmodFor(r)
+    return `  <url><loc>${canonicalUrl(r)}</loc>${lastmod ? `<lastmod>${escapeText(lastmod)}</lastmod>` : ''}</url>`
+  })
   .join('\n')}
 </urlset>
 `
