@@ -18,40 +18,63 @@ Microsoft's. Here is the split.
 ## What does Microsoft cover?
 
 Under GDPR you are the controller of your customers' and staff's personal data.
-Microsoft is your processor. The law says a controller may only use processors
-that give sufficient guarantees, and Microsoft presents its data protection
-addendum as exactly that for its commercial customers. The GDPR terms sit as an
-attachment to it and commit Microsoft to the processor duties in Article 28
+Microsoft is your processor for what you put into the service. The law says a
+controller may only use processors that give sufficient guarantees, and
+Microsoft offers its data protection addendum as exactly that. The GDPR terms
+sit as an attachment to it and commit Microsoft to the processor duties in
+Article 28
 ([Microsoft's GDPR commitments](https://learn.microsoft.com/en-us/legal/gdpr)).
 
-Be aware that this is not universally accepted. In 2022 the German Data
-Protection Conference concluded the addendum did not meet the requirements of
-Article 28(3), and in 2023 seven German supervisory authorities published
-guidance for controllers on using it
-([ReuschLaw's summary](https://www.reuschlaw.de/en/news/guidelines-for-microsoft-365/)).
-That debate is about Microsoft 365 as a whole, not Power BI alone. It does mean
-a careful German or Dutch customer should read the current terms, not just
-trust a badge.
+Regulators have argued about whether that is enough. In November 2022 the
+German Data Protection Conference said customers could not prove compliant use
+of Microsoft 365 on the basis of the addendum of that time. Three years later
+one of its members moved. In November 2025 the Hesse authority reported, after
+talks with Microsoft, that Microsoft 365 can be used in line with data
+protection law, provided customers do their own part. It did not technically
+test individual services
+([Hesse authority, in German](https://datenschutz.hessen.de/presse/hbdi-microsoft-365-kann-datenschutzkonform-genutzt-werden)).
+
+At EU level, the European Data Protection Supervisor closed its enforcement
+case on the European Commission's own use of Microsoft 365 in July 2025, once
+the infringements it had found were remedied. It added that this was not a
+verdict on everything it had not examined
+([EDPS](https://www.edps.europa.eu/press-publications/press-news/press-releases/2025/european-commission-brings-use-microsoft-365-compliance-data-protection-rules-eu-institutions-and-bodies_en)).
+
+Both cases are about Microsoft 365, not Power BI, and Hesse speaks for Hesse
+only. The direction is friendlier than it was, and the condition is the same
+one this post is about: your side has to be in order.
 
 So the contract exists. It is the starting line, not the finish.
 
 ## Where does Power BI keep my data?
 
-In the region your tenant lives in. Microsoft also runs an EU Data Boundary, a
-commitment to store and process customer data for its enterprise services inside
-the EU, with documented exceptions. Microsoft is explicit that this is a
-contractual commitment, not a legal jurisdiction
-([Microsoft Power Platform docs](https://learn.microsoft.com/en-us/power-platform/admin/macro-regions)).
+In your tenant's home region, which was set when the first person in your
+company signed up. Look it up rather than guess: the portal shows it next to
+"Your data is stored in"
+([how to find it](https://learn.microsoft.com/en-us/fabric/admin/find-fabric-home-region)).
 
-Two wrinkles worth knowing. If you need workspaces placed in a specific other
-region, that is Multi-Geo, which is a capacity feature, and the capacity's
-region cannot be changed after creation; you create a new one and move the
-workspaces
-([Multi-Geo for Power BI Embedded](https://learn.microsoft.com/en-us/Power-Bi/developer/embedded/embedded-multi-geo)).
-Microsoft's Microsoft 365 documentation also says tenants that bought Multi-Geo
-fall outside the EU Data Boundary scope, so check which commitment you actually
-want before you buy it
-([EU Data Boundary for Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-eu-data-boundary?view=o365-worldwide)).
+Microsoft also runs an EU Data Boundary, a commitment to store and process
+customer data inside the EU and EFTA countries. Power BI and Fabric are both on
+the list of covered services, and the same terms name the exceptions, such as
+remote access by Microsoft staff outside the boundary when they need to operate
+or support the service
+([Microsoft Product Terms](https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all)).
+For Fabric, being in scope takes your tenant and all your capacities in an EU
+location
+([EU Data Boundary configuration](https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-configure-azure-nonregional-services)).
+
+Two wrinkles worth knowing. Placing workspaces in another region is called
+Multi-Geo, and it works per capacity. A capacity stays in the region where you
+created it, so moving means a new capacity and moving the workspaces across.
+Some metadata, such as permissions and dashboard tile names, stays in the home
+region either way
+([Multi-Geo for Fabric](https://learn.microsoft.com/en-us/fabric/admin/service-admin-premium-multi-geo)).
+
+The second is a name clash. Microsoft 365 has its own add-on called Multi-Geo
+Capabilities, and customers who bought that one are not in scope for the EU
+Data Boundary for Microsoft 365, even with an EU tenant
+([EU Data Boundary overview](https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn)).
+Same word, different product, so check which one is on the quote.
 
 Residency is also only half of sovereignty. Where the bytes sit does not decide
 whose law can reach them, which I explained in
@@ -59,16 +82,22 @@ whose law can reach them, which I explained in
 
 ## What about Copilot and the AI features?
 
-Check the tenant setting. Microsoft's Power BI blog said in 2024 that capacities
-in the EU no longer need the cross-geography switch to use Copilot, with
-traffic staying inside the EU data boundary
-([Power BI blog](https://powerbi.microsoft.com/en-gb/blog/copilot-in-power-bi-soon-available-to-more-users-in-your-organization/)).
-The setting that allows processing outside your geography applies to customers
-whose capacity sits outside the EU and US
-([Fabric admin portal docs](https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-copilot)).
-I could not reach Microsoft's pages directly while writing this, so I am going
-off those summaries. Open the admin portal, find the Copilot section, and read
-what your tenant says today.
+If your capacity sits in the EU, Copilot's processing stays inside the EU Data
+Boundary. Microsoft's table for Azure OpenAI, the default route, says so
+plainly: with an EU capacity there is no cross-geography setting to enable
+([Copilot in Fabric overview](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview)).
+The settings that allow processing outside your geography only apply to
+capacities outside the EU and the US.
+
+Two things to check in the admin portal, under the Copilot and AI settings. The
+main Copilot switch is on by default, so "we never turned it on" is not an
+answer. And there is a separate switch, off by default, for models run by
+OpenAI itself as Microsoft's subprocessor
+([Copilot tenant settings](https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-copilot)).
+Microsoft includes those models in the EU Data Boundary, with exceptions, but
+also says enabling them lets data leave Fabric's own compliance boundary
+([OpenAI as a subprocessor](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-openai-subprocessor)).
+Make that one a decision, not a default click.
 
 ## Which settings decide whether personal data stays controlled?
 
@@ -77,20 +106,31 @@ Three, and they are all yours.
 <PowerBiGdprHandoff />
 
 **Publish to web.** This creates a public link that anyone can open with no
-sign-in, and there is no built-in audit of who looked. It lives in the tenant
-settings and can be off for everyone or limited to named groups. US government
-baselines say disable it unless the mission needs it
-([CISA's Power BI baseline](https://cisa.gov/resources-tools/services/m365-power-bi)).
+sign-in. Microsoft warns that viewers can reach the underlying data in the
+model too, even what the report does not show
+([Publish to web docs](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web)).
+Power BI's usage metrics do not track those views either, so they will not tell
+you how often it was opened, let alone by whom
+([usage metrics docs](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-usage-metrics)).
+The switch lives in the tenant settings and can be off for everyone or limited
+to named groups. The US cybersecurity agency's baseline for government tenants
+says it should be disabled unless the mission requires it
+([CISA's Power BI baseline](https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/powerbi.md)).
 A report with customer names behind a public link is a data breach waiting for
 someone to forward the URL.
 
-**Export.** Every export puts a copy of the data into a file, and a file is out
-of reach of everything Power BI does for you. Decide who may export, and let
-that be a group rather than "everyone".
+**Export.** Every export puts a copy of the data into a file that travels on
+its own. Sensitivity labels with protection can follow it into Excel, PowerPoint
+and PDF, but a CSV export does not support them
+([export docs](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data)).
+Decide who may export, and let that be a group rather than "everyone".
 
 **Who sees which rows.** Named seats plus row-level security means the sales
 lead in Ghent sees Ghent. That is both better GDPR practice (data minimisation)
-and a better dashboard.
+and a better dashboard. One trap: row-level security only restricts people with
+the Viewer role. It does not apply to workspace admins, members or contributors
+([row-level security docs](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security)).
+If half the company is a "member", the filter is decoration.
 
 None of these three are a Microsoft failing. They are the part of the handshake
 the processor cannot do for you, because only you know who should see what.
@@ -101,7 +141,8 @@ the processor cannot do for you, because only you know who should see what.
   tenant's region is.
 - Publish to web is off, or limited to a short list of people.
 - Export is limited to a named group.
-- Reports containing personal data use row-level security and named seats.
+- Reports containing personal data use row-level security and named seats, and
+  readers have the Viewer role.
 - Personal data is minimised upstream: if a dashboard needs a region, do not
   load the customer's address.
 - Your records of processing mention Power BI, and you have decided whether the
@@ -114,7 +155,8 @@ through how its pricing shapes that choice in
 [the Fabric pricing post](/work/2026-08-fabric-f2-pricing).
 
 I am not a lawyer and this is not legal advice. For anything high stakes, your
-data protection officer or counsel has the final word.
+data protection officer or counsel has the final word. Microsoft changes these
+pages often; I last checked the settings and terms above on 23 December 2026.
 
 ## What next?
 
