@@ -1647,3 +1647,48 @@ export function LayerCheckProbes() {
     </FlowPanel>
   )
 }
+
+/** A GDPR processor seal attaches to one named service for three years.
+ *  Other services of the same vendor, transfers outside the EU and the
+ *  customer's own duty to check all sit outside the dashed line. */
+export function ProcessorSealScope() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const y = 96
+  const h = 60
+  const mid = y + h / 2
+  const bY = 222
+  const bH = 48
+  return (
+    <FlowPanel
+      caption="The seal attaches to one named service, for at most three years. Data you send to that service is handled under criteria an independent body has checked, and the law makes the vendor pass the same terms down to its sub-processors. Everything outside the dashed line stays unproven: the vendor's other services, transfers outside the EU, and your own duty to check."
+      minWidth={780}
+    >
+      <svg ref={ref} viewBox="0 0 1020 300" role="img" aria-label="You, the controller, send data to a vendor. One path leads to vendor service A, which sits inside a dashed green boundary labelled seal covers one service for three years, and continues to a sub-processor bound by the same terms. A second path leads to vendor service B from the same vendor, which is outside the boundary and not certified. Warnings mark what the seal does not cover: your own duty to check, and transfers outside the EU, which need a separate tool." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="ps-arrow" />
+        <rect x={330} y={y - 22} width={260} height={h + 44} rx={10} fill="none" stroke={FK.FLASH} strokeWidth={1.2} strokeDasharray="5 5" />
+        <text x={460} y={y - 34} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="middle">SEAL COVERS: ONE SERVICE, 3 YEARS</text>
+
+        <path id="ps-a" d={`M 210 ${mid} L 348 ${mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#ps-arrow)" />
+        <EdgeLabel x={270} y={mid - 8} text="your data" />
+        <path id="ps-sub" d={`M 570 ${mid} L 788 ${mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#ps-arrow)" />
+        <EdgeLabel x={690} y={mid - 8} text="passed down" />
+        <path id="ps-b" d={`M 210 ${mid + 14} C 290 ${mid + 14}, 270 ${bY + bH / 2}, 348 ${bY + bH / 2}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#ps-arrow)" />
+
+        <FNode x={10} y={y} w={200} h={h} label="You, the controller" sub="your customers' data" />
+        <FNode x={350} y={y} w={220} h={h} label="Vendor service A" sub="named on the certificate" stroke={FK.FLASH} />
+        <FNode x={790} y={y} w={220} h={h} label="Sub-processor" sub="bound by the same terms" />
+        <FNode x={350} y={bY} w={220} h={bH} label="Vendor service B" sub="same vendor, not certified" stroke={FK.AMBER} />
+
+        {drop(110, y + h, 204)}
+        {amberTag(110, 208, 'still yours to check')}
+        {drop(900, y + h, 204)}
+        {amberTag(900, 208, 'non-EU transfer: other tool')}
+
+        <Dot path="ps-a" dur={1.4} begin={0} />
+        <Dot path="ps-sub" dur={1.6} begin={1.4} />
+        <Dot path="ps-b" dur={1.8} begin={0.6} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
