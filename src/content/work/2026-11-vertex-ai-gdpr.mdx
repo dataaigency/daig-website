@@ -13,37 +13,45 @@ default. The agreement is the easy part. What decides it is three settings
 that are yours to get right: which endpoint your prompts hit, what gets
 retained, and whether you touch Search grounding.
 
-A note before we start. Google has been renaming this product line, and the
-documentation now appears under "Gemini Enterprise Agent Platform" as well as
-Vertex AI. I use the old name because it is what people still search for.
+A note before we start. Google keeps renaming this product line. The old
+Vertex AI documentation links now land on pages that say "Gemini platform",
+and for a while it was "Gemini Enterprise Agent Platform". I use the old name
+because it is what people still search for. The Google pages linked below were
+last checked on 23 December 2026, and they do change.
 
 ## What does Google actually give you on the paper side?
 
-The contract piece is solid. Under the Google Cloud terms, the Cloud Data
-Processing Addendum applies, which makes Google your processor and you the
-controller. That is the Article 28 relationship GDPR asks for
-([Google Cloud terms](https://cloud.google.com/terms/data-processing-addendum)).
+The contract piece is solid. Google's Cloud Data Processing Addendum makes
+Google the processor of the personal data you put in, and you the controller
+in the usual case. That is the Article 28 relationship GDPR asks for
+([Cloud Data Processing Addendum, section 4.1](https://cloud.google.com/terms/data-processing-addendum)).
 
-Google also states that it does not use your data to train its models
-without your permission or instruction, and says so in its Training
-Restriction terms
-([Google Cloud generative AI privacy whitepaper](https://services.google.com/fh/files/misc/genai_privacy_google_cloud.pdf)).
+Google also commits not to train or fine-tune AI models on your data without
+your permission or instruction
+([Service Specific Terms, section 18](https://cloud.google.com/terms/service-terms)).
 
 That is the same shape of answer as for the other big vendors: the paper is
 fine, and the configuration is where it goes wrong.
 
 ## Does an EU region keep my prompts in the EU?
 
-Only if you pick an EU endpoint. Google's own wording is that requests sent
-to a global endpoint may be processed in any Google Cloud location around the
-world. The EU multi-region endpoint keeps machine learning processing in EU
-member states instead, and that area does not include the UK
-([Vertex AI data governance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance)).
+Only if you pick an EU endpoint. Google says requests sent to a global
+endpoint may be processed in any Google Cloud location around the world. The
+EU multi-region endpoint, called `eu`, keeps the model's processing inside EU
+member states. The UK and Switzerland are excluded
+([Google on data residency](https://docs.cloud.google.com/gemini/platform/resources/data-residency)).
+
+Two details catch people out. The `eu` endpoint is for Gemini 3 and newer;
+older models such as Gemini 2.5 use single-region endpoints instead
+([supported capabilities](https://docs.cloud.google.com/gemini/platform/resources/supported-capabilities)).
+And a region name that starts with "europe" is not proof of anything:
+`europe-west2` is in the UK.
 
 So the first gate is boring and easy to miss. A team copies a code sample,
-the sample points at a global endpoint, and the prompt with a customer's name
-in it is processed somewhere you never chose. Nothing is broken. Nothing
-warns you. The fix is a line of config, and a check in code review.
+the sample has its location set to `global`, as several of Google's own do,
+and the prompt with a customer's name in it is processed somewhere you never
+chose. Nothing is broken. Nothing warns you. The fix is a line of config, and
+a check in code review.
 
 Residency is also not sovereignty. A US company can still be compelled by US
 law whatever the server location. I covered that distinction in
@@ -52,35 +60,61 @@ and it applies here as it does everywhere.
 
 ## Does Vertex AI keep my prompts?
 
-By default, some data is kept for a limited time, and zero data retention is
-something you set up, not something you get. Google's documentation says that
-to reach zero data retention you must disable data caching. It also says
-that if you are in scope for prompt logging for abuse monitoring, you can
-request an exception
-([Vertex AI data governance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance)).
+By default, some data is kept for a limited time. Zero data retention is
+something you set up, not something you get. Two things matter most: the cache
+and the abuse logs.
 
-Read the scope part twice. Per that page, prompt logging for abuse
-monitoring applies to customers whose use of Google Cloud runs under the
-standard online terms and who do not have an invoiced billing account. If you
-buy through a reseller or on invoice terms, your situation can differ. This
-is a question for your Google contract, not for a blog post, and I would not
-guess.
+**The cache is a switch.** Gemini models cache your inputs by default to
+answer faster, for up to 24 hours. On many models that happens in memory
+only. On others, Gemini 3.8 Flash for example, part of the cache can also be
+written to disk, encrypted. You can turn off the disk part and keep the
+memory part, or turn off both. Google says that with all caching off, no
+cached data is retained. Do not create explicit caches yourself either, since
+those are separate. The switch works per project, not per request
+([Google on zero data retention](https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention)).
+
+**The abuse logs depend on your contract and your model.** For most Gemini
+models, Google may log prompts that its safety filters flag, and keep them for
+up to 90 days in the region you selected. That applies to customers on the
+standard Google Cloud terms. Customers with a Google Cloud Master Agreement
+are exempt by default. The models Google labels "Frontier" have their own
+rule: prompts and responses may be logged for up to 30 days, inside your own
+environment, even under a Master Agreement, unless Google agrees otherwise in
+writing
+([Google on abuse monitoring](https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring),
+[Service Specific Terms, section 34](https://cloud.google.com/terms/service-terms)).
+Claude and other partner models on the platform have their own retention
+rules, so check those separately.
+
+If you buy through a reseller, ask them which terms you are on. This is a
+question for your contract, not for a blog post, and I would not guess.
 
 The practical lesson: "we are on Vertex, so nothing is stored" is not a
-sentence you can put in a DPIA. "We disabled caching and requested the abuse
-monitoring exception, and here is the date" is.
+sentence you can put in a DPIA, the risk assessment GDPR asks for when the
+processing is high risk. "Caching is off on this project since this date, this
+is the agreement we are under, and this is the model we call" is.
+
+One more for the developers: Google's Interactions API stores prompts and
+responses unless you send `store = false`. The default is on.
 
 ## What about grounding with Google Search?
 
-This one is the sharp edge. Google's documentation says there is no way to
-disable storage of the related data when you use Grounding with Google
-Search, and it points to Web Grounding for Enterprise as the option for zero
-retention
-([Vertex AI data governance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance)).
+This one is the sharp edge. Grounding lets the model look things up on the web
+before it answers. With Grounding with Google Search, Google stores search
+queries derived from the prompt, plus context you send along, for up to three
+days. Google says those logs are not associated with you or your users. It
+also says there is no way to turn the storage off
+([Google on zero data retention](https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention)).
 
-Some third-party pages put a number on how long that data is kept. I could
-not match any of them to a Google page, so I am not quoting one. Look it up
-at the source when you write your records.
+It undoes the first gate too. Google lists Search grounding as not supported
+for in-region processing, on the EU endpoints included
+([supported capabilities](https://docs.cloud.google.com/gemini/platform/resources/supported-capabilities)).
+
+Google's alternative is Web Grounding for Enterprise, which
+[does not log customer data](https://docs.cloud.google.com/gemini/platform/models/tools/grounding/web-grounding-enterprise).
+That solves retention. It does not settle location: the feature is missing
+from the in-region list, and Google says anything not listed is not
+guaranteed. Ask Google before you rely on it for personal data.
 
 The risk is a feature switch that undoes your careful setup. You turn on
 grounding to make answers fresher. A prompt containing personal data now
@@ -96,11 +130,13 @@ Six steps, in the order I would do them.
    write down which entity signed.
 2. Point every call at an EU endpoint, and add a test that fails if a
    global endpoint appears in config.
-3. Disable caching for workloads with personal data.
-4. Ask whether you are in scope for abuse monitoring logging, and if yes,
-   request the exception. Keep the confirmation.
-5. Keep Search grounding away from prompts with personal data, or use the
-   enterprise variant.
+3. Put personal data workloads in their own project and turn caching off
+   there. If your policy only forbids storage on disk, turning off the disk
+   part is enough.
+4. Find out whether you are on the standard terms or a Master Agreement, and
+   whether your model is on Google's Frontier list. Write down both answers.
+5. Keep Search grounding away from prompts with personal data. If you need the
+   web, look at the enterprise variant and ask Google where it runs.
 6. Decide whether the use needs a DPIA. If prompts carry customer data at
    scale, assume yes, and write the settings above into it.
 
