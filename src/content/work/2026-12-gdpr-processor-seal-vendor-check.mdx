@@ -1,0 +1,169 @@
+export const meta = {
+  title: 'A European GDPR seal for data processors was just approved. What will it prove about your vendors?',
+  date: '2026-12-23',
+  tags: ['gdpr', 'vendors', 'data processors'],
+  lang: 'en',
+  summary: 'On 15 December 2026 the European data protection authorities approved a GDPR certification built for processors, the vendors that handle data on your behalf. It will make vendor checks shorter, not optional. Here is what the seal covers, what stays outside it, and the five questions to ask every tool in your data stack until the first certificates show up.',
+}
+
+import { ProcessorSealScope } from '../../components/flows/blog/BlogFlows'
+
+Every tool in a data stack is somebody else's computer holding your
+customers' data. The warehouse, the pipeline service, the BI tool, the AI
+API. Under the GDPR each of those vendors is a processor, and picking them
+carefully is your job. Until now "carefully" meant reading a security page
+and a questionnaire the vendor filled in about itself. Last week the
+regulators approved something better. It is useful, and it is narrower than
+the headlines will make it sound.
+
+## What did the EDPB approve on 15 December 2026?
+
+The European Data Protection Board approved the "GDPR Processor"
+certification criteria, written by the French authority CNIL, as a European
+Data Protection Seal. It is Opinion 39/2026, adopted at the plenary of 15
+December under Article 42(5) GDPR
+([EDPB news](https://www.edpb.europa.eu/news/edpb-adopts-opinion-on-processing-of-personal-data-about-criminal-offences-and-approves-french_en),
+[the opinion, PDF](https://www.edpb.europa.eu/system/files/2026-12/edpb_opinion_202639_fr-sa-for-processors_eu_seal_en.pdf),
+[CNIL, in French](https://cnil.fr/fr/approbation-certification-sous-traitant-rgpd)).
+
+A European seal means one set of criteria that counts in every member
+state, instead of one scheme per country. It is not the first European
+seal. Europrivacy has been one since October 2022. This one is built
+specifically for processors, and it comes from a regulator, which is why it
+matters to anyone who buys data tooling.
+
+What was approved is the list of criteria. No vendor received a certificate
+last week.
+
+## What is a processor, and why is checking one your job?
+
+A processor is a company that handles personal data on your behalf and on
+your instructions. You are the controller. Your cloud warehouse, your
+ingestion tool and your email platform are processors.
+
+[Article 28(1) GDPR](https://gdpr-info.eu/art-28-gdpr/) says a controller
+may only use processors that give "sufficient guarantees" that the
+processing will meet the regulation. The duty sits with you, the buyer.
+Getting it wrong falls under
+[Article 83(4)](https://gdpr-info.eu/art-83-gdpr/), with fines of up to
+€10 million or 2% of worldwide annual turnover, whichever is higher.
+
+The law never said how to check. So most small companies sign the vendor's
+standard data processing agreement and hope.
+
+## What will the seal cover?
+
+One service, checked by an independent body, for three years. Going by the
+EDPB opinion and the CNIL's presentation:
+
+- **Who can apply.** Processors established in the EU or the European
+  Economic Area.
+- **What gets certified.** A service the processor provides to its
+  customers, not the whole company
+  ([CNIL on what can be certified](https://cnil.fr/en/what-can-be-certified)).
+- **What gets checked.** The criteria follow the life of a contract:
+  eligibility, the contractual commitments, setting up the processing,
+  running it, ending it and what happens to the data afterwards, and the
+  improvements planned during the certificate's life. A security annex
+  comes on top.
+- **How long.** Three years, renewable. A certificate can be withdrawn when
+  the criteria are no longer met
+  ([Article 42(7)](https://gdpr-info.eu/art-42-gdpr/)).
+- **Who issues it.** An accredited certification body or the supervisory
+  authority, not the vendor itself.
+
+It is voluntary. No vendor has to get it, and a vendor without it is not
+breaking any rule.
+
+<ProcessorSealScope />
+
+## What does the seal not prove?
+
+Four things, and each one is easy to miss in a sales deck.
+
+**It does not move the responsibility.**
+[Article 42(4)](https://gdpr-info.eu/art-42-gdpr/) says certification does
+not reduce the responsibility of the controller or the processor.
+[Article 28(5)](https://gdpr-info.eu/art-28-gdpr/) calls an approved
+certification "an element" for demonstrating sufficient guarantees. An
+element. Strong evidence, not a verdict.
+
+**It does not cover the vendor's other services.** A certificate names a
+service. The same vendor's shiny new AI add-on is outside it until that
+add-on is certified too.
+
+**It does not settle transfers outside the EU.** A seal for GDPR compliance
+is not a transfer tool. Sending data to a third country needs its own legal
+basis, such as standard contractual clauses or a certification approved for
+transfers. Europrivacy only got that second kind of approval in April 2026,
+through separate EDPB opinions
+([EDPB register](https://www.edpb.europa.eu/registers/register-of-consistency-and-of-accountability-tools/certification-mechanisms-and-data_en)).
+Whether an EU region answers the jurisdiction question at all is a
+different matter, which I took apart in
+[an EU region is not sovereignty](/work/2026-09-eu-region-not-sovereignty).
+
+**It does not check how you use the tool.** The seal says the vendor
+handles data properly on your instructions. Whether your instructions are
+sensible, who in your company can read which table, and how long you keep
+things all remain your side of the line. The same split runs through every
+platform, as in
+[what Fabric's certifications cover and what stays your job](/work/2026-11-fabric-gdpr-shared-responsibility).
+
+## When can you ask a vendor for it?
+
+You can ask today. Expect "not yet" for a while. The approval covers the
+criteria, and certificates only follow once certification bodies are
+accredited to assess against them and vendors have gone through the
+assessment. I found no published date for the first certificates, so I am
+not going to guess one.
+
+Two honest caveats for a buyer. The scheme is open to processors
+established in the EU or EEA, so check which legal entity a certificate
+names. And the scheme is French in origin, so I expect French vendors to
+show up first. That is a guess from where the scheme was written, not
+something the CNIL said.
+
+When a vendor does send a certificate, read three lines before anything
+else: the service named, the legal entity named, and the expiry date. A
+certificate for the wrong service proves nothing about the one you bought.
+
+## What should you ask every vendor in the meantime?
+
+The same things the criteria look at. Five questions, one line of answer
+each, kept next to the tool's row in
+[the data map from the record of processing post](/work/2026-12-gdpr-record-of-processing-exemption).
+
+1. **Which contract governs our data?** There must be a data processing
+   agreement with the Article 28(3) content: documented instructions,
+   confidentiality, security, help with access requests and breaches.
+2. **Who are your sub-processors, and how do we hear about new ones?**
+   [Article 28(2) and 28(4)](https://gdpr-info.eu/art-28-gdpr/) require
+   your authorisation and the same obligations passed down the chain.
+3. **Where is the data stored and from where is it accessed?** Storage
+   region and support access are two different answers.
+4. **How do you tell us about a breach, and how fast?** You have 72 hours
+   to notify the authority once you know. The vendor's delay comes out of
+   your 72.
+5. **What happens to our data when we leave?** Export format, deletion,
+   and a deadline for both. The Data Act adds its own switching rules for
+   cloud services, covered in
+   [the cloud exit post](/work/2026-11-cloud-exit-data-act).
+
+A vendor that answers all five in writing within a week has told you more
+than a logo wall of badges. A vendor that cannot name its sub-processors
+has told you something too.
+
+## Does this change what a small company should do this week?
+
+A little. List the tools that touch personal data, which for most data
+teams is five to ten. Put the five answers next to each. Then add one
+column, "certificate", and leave it empty for now. When seals start
+appearing in 2027 or later, that column tells you which vendor reviews you
+can shorten and which ones still need the long version.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6) Ask
+me anything about the vendors in your data stack or the AI tools you are
+about to add. You will leave the 30 minutes with an answer or a clear next
+step. If the list shows real work to do,
+[the AI governance & LLMOps page](/services/ai-governance-llmops) shows what
+that looks like.

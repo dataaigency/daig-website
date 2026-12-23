@@ -33,7 +33,7 @@ handed personal data to a third party.
 
 OpenAI offers a DPA for its business products and the API, not for consumer
 accounts
-([iubenda's GDPR review](https://www.iubenda.com/en/blog/openai-gdpr-compliance/),
+([OpenAI's enterprise privacy page](https://openai.com/enterprise-privacy/),
 [OpenAI's DPA](https://openai.com/policies/data-processing-addendum/)).
 For customers in the EEA, the contracting party is OpenAI Ireland Limited, and
 anything it transfers outside the EEA is covered by standard contractual
@@ -47,21 +47,26 @@ Mostly three things: the contract, the training default and where the data sits.
 
 **Personal accounts (Free, Plus, Pro).** No DPA. Conversations are used to
 improve the models unless the user switches that off in settings, and the
-switch only applies to future chats. Deleted chats can linger on OpenAI's
-systems for up to 30 days
-([secureprivacy.ai](https://www.secureprivacy.ai/blog/gpt-5-training-data-opt-out)).
+switch only applies to new chats
+([OpenAI on training data](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)).
+Deleted chats can stay on OpenAI's systems for up to 30 days, and longer if
+security or legal duties require it
+([OpenAI on deleting chats](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)).
 This is the door your team is most likely using by accident.
 
 **ChatGPT Business and Enterprise.** A DPA is available, and conversations are
 excluded from training by default
-([eesel.ai's pricing and plan summary](https://www.eesel.ai/blog/chatgpt-work-pricing)).
+([OpenAI](https://openai.com/enterprise-privacy/)).
 This is the sensible default for a team that wants a chat interface. One
-catch worth knowing: European data residency covers Enterprise and Edu
-workspaces, not Business
-([OpenAI's residency announcement](https://openai.com/index/introducing-data-residency-in-europe/)).
+catch worth knowing: the two plans are not equal on where the data sits.
+Enterprise can store content in Europe. Business has a lighter version, and I
+unpack it below.
 
-**The API.** A DPA is available, and API data is not used for training unless
-you opt in. For products you build yourself, this is the cleanest door,
+**The API.** A DPA is available, and API data is not used to improve OpenAI's
+models unless you opt in. One footnote: for some API customers, OpenAI may
+still use content to train the safety classifiers that detect abuse
+([OpenAI on training data](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)).
+For products you build yourself, this is the cleanest door,
 because you control exactly what gets sent.
 
 I am leaving list prices out on purpose. Every source I found quotes USD only,
@@ -73,15 +78,33 @@ pricing page before you budget.
 Where your content is stored at rest, and, for some plans, where it is
 processed. Not a promise that no non-EU company is involved.
 
-OpenAI announced European data residency for ChatGPT Enterprise, ChatGPT Edu
-and the API Platform. On the API side, a new Project set to the Europe region
-is handled in-region with zero data retention, meaning requests and responses
-are not stored at rest. It only works for new Projects, so an existing one
-cannot be switched over. For ChatGPT Enterprise and Edu, customer content
-(prompts, uploaded files, images) can be stored at rest in Europe, and since
-16 January 2026 eligible customers can also choose in-region GPU inference
-([OpenAI](https://openai.com/index/introducing-data-residency-in-europe/),
-summarised by [Maginative](https://www.maginative.com/article/openai-introduces-european-data-residency-for-enterprises-and-developers/)).
+The answer depends on the door. This is what OpenAI's own pages said when I
+last checked them, on 23 December 2026.
+
+**Enterprise and Edu.** New workspaces can store customer content (prompts,
+uploaded files, images) at rest in Europe. Since 16 January 2026 eligible
+customers can also choose in-region GPU inference, so the model itself runs in
+Europe too
+([OpenAI's announcement](https://openai.com/index/introducing-data-residency-in-europe/),
+[the current rules](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)).
+
+**Business.** Where it is available, you can pick a storage region at checkout
+for a new workspace. You cannot add it to an existing one. It covers storage
+only, not where the model runs. And if you pick a region outside the US, a
+copy of every prompt and response is still kept in the US for a limited time,
+for safety and abuse monitoring
+([OpenAI on Business storage](https://help.openai.com/en/articles/20001418-where-your-chatgpt-business-content-is-stored)).
+That article does not list the regions, and OpenAI's
+[plan comparison](https://openai.com/business/pricing/) still shows data
+residency as missing from Business. So check that Europe is really on offer at
+checkout before you count on it.
+
+**The API.** Customers that OpenAI has approved for its advanced data controls
+can create a new Project set to Europe. Requests are then handled in-region
+and not stored at rest
+([OpenAI](https://openai.com/index/expanding-data-residency-access-to-business-customers-worldwide/)).
+Without that, OpenAI may keep API inputs and outputs for up to 30 days
+([OpenAI](https://openai.com/enterprise-privacy/)).
 
 That is useful. It is also residency, not sovereignty: the provider is still a
 US company, which matters for some buyers and not for others. I wrote the long
@@ -98,7 +121,8 @@ guidance lists nine criteria, including large-scale processing, sensitive data,
 new technology, profiling or scoring, and vulnerable people, and two or more
 generally means you need one
 ([EDPB high-risk criteria, as summarised by Presencis](https://presencis.com/questions/dpia-for-ai-systems/)).
-Generative AI counts as new technology on its own, so it takes only one more.
+Generative AI will usually tick the new technology box, so it often takes only
+one more.
 
 Two examples. Drafting replies to customer emails with names in them is
 probably low risk, and a short written assessment is enough. Feeding support
@@ -131,7 +155,8 @@ Five checks, in this order. Print them if you like.
 3. **Pick one business door** and sign its DPA. Business for a chat interface,
    API for something you build.
 4. **Match the door to the data.** Sensitive data or a hard residency
-   requirement points at Enterprise or an in-region API Project.
+   requirement points at Enterprise or an approved in-region API Project.
+   Ask OpenAI to confirm you qualify before you build on it.
 5. **Write the DPIA, or write down why you do not need one.** One page is a
    fine start.
 
