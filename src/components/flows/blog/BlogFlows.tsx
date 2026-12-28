@@ -1692,3 +1692,57 @@ export function ProcessorSealScope() {
     </FlowPanel>
   )
 }
+
+/** Moving a BigQuery dataset by replication: the data travels the top lane
+ *  under one name (replicate, promote, drop the old replica). Everything
+ *  pinned to the old location stays behind and reaches the new location only
+ *  by hand. */
+export function DatasetMoveSwitch() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const pinned = [
+    { x: 15, label: 'Scheduled queries', sub: 'bound to the old location' },
+    { x: 222, label: 'Slot reservations', sub: 'bought per region' },
+    { x: 429, label: 'External table buckets', sub: 'must sit next to the data' },
+    { x: 636, label: 'Policy tags', sub: 'not replicated' },
+  ]
+  return (
+    <FlowPanel
+      caption="The data moves in three steps under one dataset name: add a replica in the EU, promote it to primary, drop the old US replica. Writes fail for the few seconds the switch takes. Scheduled queries, slot reservations, buckets behind external tables and policy tags do not follow the switch. They stay pinned to the old location until someone recreates them in the new one."
+      minWidth={880}
+    >
+      <svg ref={ref} viewBox="0 0 1020 285" role="img" aria-label="Top lane, one dataset name from start to finish: a dataset in the US as writable primary is replicated to a read-only replica in the EU, the replica is promoted so the EU becomes the primary under the same name, and the US replica is dropped, leaving the dataset in the EU. An amber flag on the promote step says writes fail during the switch. Bottom lane in amber, pinned to the old location: scheduled queries, slot reservations, external table buckets and policy tags. One amber arrow leads from them to the EU dataset, labelled by hand." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="dm-arrow" />
+
+        {/* top lane: what the three statements move */}
+        <text x={15} y={18} fontSize={11} letterSpacing={1.6} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="start">ONE DATASET NAME, START TO FINISH</text>
+        <path id="dm-a" d="M 205 75 L 273 75" fill="none" stroke={FK.FLASH} strokeWidth={1.5} markerEnd="url(#dm-arrow)" />
+        <path id="dm-b" d="M 475 75 L 543 75" fill="none" stroke={FK.FLASH} strokeWidth={1.5} markerEnd="url(#dm-arrow)" />
+        <path id="dm-c" d="M 745 75 L 813 75" fill="none" stroke={FK.FLASH} strokeWidth={1.5} markerEnd="url(#dm-arrow)" />
+        <FNode x={15} y={48} w={190} h={54} label="Dataset in the US" sub="primary, writable" />
+        <FNode x={275} y={48} w={200} h={54} label="Replica in the EU" sub="read-only, catching up" />
+        <FNode x={545} y={48} w={200} h={54} label="EU becomes primary" sub="same name, writes resume" />
+        <FNode x={815} y={48} w={190} h={54} label="Dataset in the EU" sub="old replica dropped" stroke={FK.FLASH} />
+        <EdgeLabel x={239} y={40} text="replicate" />
+        <EdgeLabel x={509} y={40} text="promote" />
+        <EdgeLabel x={779} y={40} text="drop us" />
+        {drop(509, 80, 118)}
+        {amberTag(509, 126, 'writes fail mid-switch')}
+
+        {/* bottom lane: what stays pinned to the old location */}
+        <line x1={15} y1={166} x2={1005} y2={166} stroke={FK.NODE_STROKE} strokeWidth={1.2} strokeDasharray="3 4" />
+        <text x={15} y={194} fontSize={11} letterSpacing={1.6} fill={FK.AMBER} fontFamily="var(--font-mono)" textAnchor="start">PINNED TO THE OLD LOCATION</text>
+        {pinned.map((p) => (
+          <FNode key={p.label} x={p.x} y={210} w={195} h={52} label={p.label} sub={p.sub} stroke={FK.AMBER} />
+        ))}
+        <path id="dm-d" d="M 831 236 C 910 236, 910 170, 910 104" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#dm-arrow)" />
+        <text x={924} y={214} fontSize={9.5} letterSpacing={0.8} fill={FK.AMBER} fontFamily="var(--font-mono)" textAnchor="start">BY HAND</text>
+
+        <Dot path="dm-a" dur={1.2} begin={0} />
+        <Dot path="dm-b" dur={1.2} begin={1.2} />
+        <Dot path="dm-c" dur={1.2} begin={2.4} />
+        <Dot path="dm-d" dur={2.2} begin={3.4} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
