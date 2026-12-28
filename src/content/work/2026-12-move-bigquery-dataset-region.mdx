@@ -1,0 +1,185 @@
+export const meta = {
+  title: 'How do you move a BigQuery dataset from the US to the EU without breaking your dashboards?',
+  date: '2026-12-28',
+  tags: ['bigquery', 'data residency', 'how-to'],
+  lang: 'en',
+  summary: 'You cannot edit a BigQuery dataset location, but you can replicate the dataset to the EU, promote the replica and drop the old one, all under the same name. Here are the three statements, what does not follow the switch, and what it costs in euros.',
+}
+
+import { DatasetMoveSwitch } from '../../components/flows/blog/BlogFlows'
+
+It usually starts with a questionnaire. A client or a new privacy lead asks
+where the data sits, somebody opens the BigQuery console, and the dataset
+that feeds every dashboard says `US`. Nobody chose that. It was the default
+on the day the first table was loaded.
+
+In [the post on BigQuery locations](/work/2026-10-bigquery-eu-data-location)
+I said moving is a weekend for a small team and a project for a large one.
+This is the weekend, written out. It is also an update: there is a cleaner
+route than the copy and recreate I described there.
+
+## Can you change the location of a BigQuery dataset?
+
+Not by editing it. Google's documentation is blunt: the location can only be
+set at creation time, and after a dataset is created its location cannot be
+changed
+([dataset limitations](https://docs.cloud.google.com/bigquery/docs/datasets)).
+
+What you can do is get the same data to a new place. There are three routes,
+and they differ in one thing that matters a lot for dashboards: whether the
+dataset keeps its name.
+
+## What are the three ways to move it?
+
+1. **Replicate, promote, drop.** You add a replica of the dataset in the new
+   location, make that replica the primary, and remove the old one. Google
+   documents this as a migration path, including from the US multi-region to
+   the EU multi-region
+   ([migrate datasets](https://docs.cloud.google.com/bigquery/docs/data-replication#migrate_datasets)).
+   The dataset keeps its name the whole way.
+2. **Dataset copy.** A managed copy into a new dataset in the other location.
+   It is still marked Beta, it does not copy views, routines or external
+   tables, and scheduled copies run at most every 12 hours
+   ([copy datasets](https://docs.cloud.google.com/bigquery/docs/managing-datasets#copy-datasets)).
+   You end up with a second dataset under a second name.
+3. **Export and reload.** Export tables to Cloud Storage, move the files to
+   a bucket in the new location, load them into a new dataset. Google lists
+   it as the manual route
+   ([recreate datasets in another location](https://docs.cloud.google.com/bigquery/docs/managing-datasets#recreate-dataset)).
+   It always works and it is the most hand work.
+
+For a small team with ordinary tables, I would start with route 1 and fall
+back to the others only where it refuses.
+
+## How does replicate and promote work?
+
+It is three statements. This is Google's own example, moving a dataset
+called `my_migration` from the US to the EU:
+
+```sql
+# 1. Add a read-only replica in the EU
+ALTER SCHEMA my_migration
+ADD REPLICA `eu` OPTIONS(location='eu');
+
+# 2. Make the EU replica the writable primary
+ALTER SCHEMA my_migration
+SET OPTIONS(primary_replica = 'eu');
+
+# 3. Remove the old US replica
+ALTER SCHEMA my_migration
+DROP REPLICA IF EXISTS us;
+```
+
+<DatasetMoveSwitch />
+
+Three details decide whether this goes quietly.
+
+**The first copy takes time.** You can keep querying the US side while it
+runs. The `creation_complete` column in
+`INFORMATION_SCHEMA.SCHEMATA_REPLICAS` tells you when the replica is ready.
+
+**Promotion is fast, but writes fail while it runs.** Google says the switch
+completes within a few seconds if the replica has caught up, and that all
+writes to tables return errors while it is in progress. So pause your loads
+first. The promote statement itself has to run with the job location set to
+the new region.
+
+**Queries follow the primary.** If a query does not set a location, BigQuery
+uses the region of the primary replica. That is why a dashboard that refers
+to `project.dataset.table` and nothing else keeps working after the switch.
+
+## What does not move with the dataset?
+
+This is where dashboards actually break. The data moves. The things pinned
+to the old location do not.
+
+- **Scheduled queries.** They stay bound to the region they were created in.
+  Google's note is short: you cannot update the location of a scheduled
+  query, you create a new one in the new location
+  ([scheduling queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries)).
+- **Slot reservations.** Capacity is bought per region. If you pay for
+  slots, you need them in the new location too. On-demand needs nothing.
+  [The on-demand versus slots post](/work/2026-11-bigquery-on-demand-vs-slots)
+  helps you decide whether to bother.
+- **Buckets behind external tables.** Only the table definition replicates.
+  The query fails unless the Cloud Storage bucket sits in the same location
+  as the data.
+- **Policy tags.** Column-level policy tags and their data policies are not
+  replicated. After promotion you point them at a taxonomy in the new
+  region by hand.
+- **Views that reach into other datasets.** A view fails when it references
+  a dataset in another location. Move every dataset that queries each other
+  in the same window.
+- **Anything with a location typed into it.** dbt's BigQuery profile has an
+  optional `location` field
+  ([dbt BigQuery setup](https://docs.getdbt.com/docs/local/connect-data-platform/bigquery-setup)).
+  So do the BigQuery client libraries and the `bq` command line tool. Check
+  your BI connections too. If it says `US`, it will look in the US.
+
+## When does route 1 refuse?
+
+Google lists the limits on the
+[replication page](https://docs.cloud.google.com/bigquery/docs/data-replication#limitations).
+The ones a small team is most likely to meet:
+
+- tables with fine-grained DML enabled
+- datasets with conditional IAM policies
+- BigLake tables
+- customer-managed encryption keys, which need a key in the new region
+  supplied when you add the replica
+
+There is also a line saying you cannot replicate within the locations of a
+single multi-region. If your move is from the EU multi-region to Belgium or
+the Netherlands specifically, try it on a scratch dataset before you plan
+around it.
+
+## What does the move cost?
+
+Less than people expect. Replication is billed per GiB of physical, so
+compressed, bytes sent. Google's
+[pricing page](https://cloud.google.com/bigquery/pricing#data-replication-pricing)
+lists it only in US dollars: $0.05 per GiB between North America and Europe,
+and $0.02 per GiB between two European regions. At the ECB reference rate of
+16 December 2026 (1.0704 dollars per euro) that is about €0.047 and €0.019.
+Google bills in your account currency at its own rate, so treat these as
+close, not exact.
+
+In practice: one TiB of compressed data from the US to the EU is about €48,
+once. Between two European regions it is about €19. Between the EU
+multi-region and the Netherlands, replication is listed as free.
+
+You also pay storage for both copies for as long as both exist. That is the
+reason for statement 3. The real cost is not on the invoice. It is the
+afternoon of finding every scheduled query and every connection string.
+
+## In what order would I run it?
+
+1. **List what points at the dataset.** Scheduled queries, dbt targets, BI
+   connections, service accounts, external tables and their buckets.
+2. **Rehearse on a scratch dataset.** Same statements, one small table.
+3. **Add the replica** and wait for `creation_complete`.
+4. **Pick a quiet hour and pause the writers.**
+5. **Promote.** Check `replica_primary_assignment_complete`.
+6. **Recreate scheduled queries in the new location.** Change every typed
+   location. Move buckets if you have external tables.
+7. **Open the three dashboards people would phone you about.**
+8. **Drop the old replica** once a full day of loads has run clean.
+9. **Set the project's default location,** so the next dataset does not land
+   in the US by accident again.
+
+## Does moving the data fix the compliance question?
+
+It fixes where the bytes sit from now on. It does not change what happened
+before, and it does not change who your provider answers to. That second
+part is the subject of
+[an EU region is not sovereignty](/work/2026-09-eu-region-not-sovereignty).
+A move is still worth doing. "Stored in the EU since January" is a much
+easier sentence to defend than "stored in the US, we are looking into it".
+
+If your console says `US` and you are not sure which of your tools would
+notice a move, bring that to a call. Ask any question you like in the free
+30 minutes; you leave with an answer or a clear next step. Getting a
+platform into a shape you can explain is what
+[my lakehouse architecture work](/services/lakehouse-architecture) covers.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6)
