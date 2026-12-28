@@ -91,11 +91,15 @@ OpenAI now offers data residency in Europe for the API and for ChatGPT
 Enterprise through `eu.api.openai.com`, alongside the UK, US, Japan, Canada
 and several other regions
 ([OpenAI](https://openai.com/index/introducing-data-residency-in-europe/)).
-Google's Gemini gets regional pinning through Vertex AI across Belgium,
-the Netherlands, Finland and several other EU locations, but that guarantee
-does not automatically carry over to every new model release the day it
-ships
-([Google Cloud's own data residency docs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/data-residency)).
+Google's Gemini keeps processing inside the EU when you call the `eu`
+multi-region endpoint or an EU regional endpoint on Vertex AI, which Google
+now calls the Gemini platform. The promise is the EU as a whole, though:
+processing pinned to a single country, such as France or Germany, exists
+only for specific models, and the global endpoint gives no residency
+guarantee at all. Google lists the commitment model by model, so look up
+the exact version you plan to call
+([Google Cloud's own data residency docs](https://docs.cloud.google.com/gemini/platform/resources/data-residency),
+checked 28 December 2026).
 
 The pattern across all three: the platform having an EU region is not the
 same as the specific model you're calling being available in it. Check the
