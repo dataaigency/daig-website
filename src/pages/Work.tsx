@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import Link from '../components/SiteLink'
 import Reveal from '../components/Reveal'
 import ClientMarquee from '../components/ClientMarquee'
 import WorkFlow from '../components/flows/WorkFlow'

@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import Link from '../components/SiteLink'
 import StripeBand from '../components/StripeBand'
 import Reveal from '../components/Reveal'
 import { LakehouseFlow, PipelinesFlow, AiDataFlow, GovernanceFlow } from '../components/flows/ServiceFlows'
@@ -23,25 +23,47 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: 'lakehouse-architecture',
     ns: 'lakehouse',
     Flow: LakehouseFlow,
-    related: ['2026-08-medallion-mistakes', '2026-08-surf-forecast-lakehouse', '2026-08-what-an-audit-finds'],
+    related: [
+      '2026-08-warehouse-or-lakehouse',
+      '2026-09-fabric-vs-bigquery',
+      '2026-08-fabric-f2-pricing',
+      '2026-12-medallion-layer-check',
+      '2026-11-fabric-gdpr-shared-responsibility',
+    ],
   },
   {
     slug: 'automation-dataops',
     ns: 'dataops',
     Flow: PipelinesFlow,
-    related: ['2026-08-medallion-mistakes', '2026-08-what-an-audit-finds'],
+    related: [
+      '2026-11-dataform-vs-dbt-bigquery',
+      '2026-08-medallion-mistakes',
+      '2026-11-bigquery-surprise-bill-guardrails',
+      '2026-10-wind-window-thresholds',
+    ],
   },
   {
     slug: 'ai-ready-data-mlops',
     ns: 'mlops',
     Flow: AiDataFlow,
-    related: ['2026-08-surf-forecast-lakehouse', '2026-08-what-an-audit-finds'],
+    related: [
+      '2026-10-ai-pilot-production-gap',
+      '2026-08-rag-sheet-music',
+      '2026-09-agents-need-governed-data',
+      '2026-08-surf-forecast-lakehouse',
+    ],
   },
   {
     slug: 'ai-governance-llmops',
     ns: 'llmops',
     Flow: GovernanceFlow,
-    related: ['2026-08-what-an-audit-finds'],
+    related: [
+      '2026-12-ai-act-consultant-or-checklist',
+      '2026-08-ai-act-deadlines-moved',
+      '2026-10-evals-before-agents',
+      '2026-09-eu-hosted-llm-menu',
+      '2026-12-gdpr-record-of-processing-exemption',
+    ],
   },
 ]
 
@@ -60,7 +82,7 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
   return (
     <>
       <section className="container" style={{ padding: '64px 24px 48px' }}>
-        <p className="eyebrow">{t('servicePages.eyebrow')}</p>
+        <p className="eyebrow">{t(`servicePages.${ns}.eyebrow`)}</p>
         <h1 style={{ fontSize: 'clamp(30px, 5vw, 44px)', marginTop: 8 }}>{t(`servicePages.${ns}.title`)}</h1>
         <p style={{ marginTop: 14, maxWidth: 680, color: 'var(--graphite)' }}>{t(`servicePages.${ns}.lede`)}</p>
       </section>

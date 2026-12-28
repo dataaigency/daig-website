@@ -1,14 +1,17 @@
-import { useParams, Link } from 'react-router'
+import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import type { AnchorHTMLAttributes } from 'react'
+import Link from '../components/SiteLink'
 import { getPosts, formatPostDate } from '../lib/posts'
+import { withTrailingSlash } from '../lib/paths'
 import { LINKS } from '../links'
 import './work.css'
 
 /** Links inside MDX posts: external ones leave in a new tab, relative ones stay. */
 function MdxLink(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
   const external = /^https?:\/\//.test(props.href ?? '')
-  return <a {...props} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} />
+  const href = props.href && withTrailingSlash(props.href)
+  return <a {...props} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} />
 }
 
 export default function WorkPost() {

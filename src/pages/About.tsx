@@ -13,7 +13,8 @@ export default function About() {
     <section className="container" style={{ padding: '64px 24px' }}>
       <div className="about-intro">
         <div style={{ maxWidth: 680 }}>
-          <h1 style={{ fontSize: 'clamp(30px, 5vw, 44px)' }}>{t('about.title')}</h1>
+          <p className="eyebrow">{t('about.eyebrow')}</p>
+          <h1 style={{ fontSize: 'clamp(30px, 5vw, 44px)', marginTop: 8 }}>{t('about.title')}</h1>
           <p style={{ marginTop: 20, color: 'var(--graphite)' }}>{t('about.body1')}</p>
           <p style={{ color: 'var(--graphite)' }}>{t('about.body2')}</p>
         </div>

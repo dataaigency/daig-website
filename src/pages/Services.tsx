@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import Link from '../components/SiteLink'
 import StripeBand from '../components/StripeBand'
 import Reveal from '../components/Reveal'
 import { LakehouseFlow, PipelinesFlow, AiDataFlow, GovernanceFlow } from '../components/flows/ServiceFlows'
@@ -18,7 +18,7 @@ export default function Services() {
     <>
       <section className="container" style={{ padding: '64px 24px 48px' }}>
         <p className="eyebrow">{t('services.label')}</p>
-        <h1 style={{ fontSize: 'clamp(30px, 5vw, 44px)', marginTop: 8 }}>{t('services.title')}</h1>
+        <h1 style={{ fontSize: 'clamp(30px, 5vw, 44px)', marginTop: 8 }}>{t('services.pageTitle')}</h1>
         <p style={{ marginTop: 14, maxWidth: 620, color: 'var(--graphite)' }}>{t('services.sub')}</p>
       </section>
       <StripeBand variant="stripes" />
