@@ -668,6 +668,56 @@ export function AgentIncidentFork() {
   )
 }
 
+/** Power BI and GDPR: Microsoft's part ends at the service boundary; the three
+ *  exits that decide whether personal data stays controlled are the buyer's. */
+export function PowerBiGdprHandoff() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const mainY = 130
+  const mainH = 54
+  const mid = mainY + mainH / 2
+  const rows = [
+    { y: 20, mid: 44, stroke: FK.AMBER, a: 'Publish to web', as: 'public link, no sign-in', b: 'Anyone can open it', bs: 'not in usage metrics', tag: 'tenant setting: off' },
+    { y: 130, mid: 154, stroke: FK.AMBER, a: 'Export to Excel', as: 'a copy leaves the service', b: 'Lives in inboxes', bs: 'one more copy to track', tag: 'limit by group' },
+    { y: 240, mid: 264, stroke: FK.FLASH, a: 'Named seat + row filter', as: 'sign-in, Viewer role', b: 'Each reader sees their rows', bs: 'access you can show', tag: 'your design' },
+  ]
+  return (
+    <FlowPanel
+      caption="Microsoft's side of the GDPR handshake ends at the service boundary: where the data sits and how it is processed. What happens to a report after that is decided by three choices you own, and two of them are routes for personal data to walk out."
+      minWidth={900}
+    >
+      <svg ref={ref} viewBox="0 0 1040 320" role="img" aria-label="Personal data flows into the Power BI service in an EU region, where Microsoft acts as processor under its data protection addendum. From there it forks three ways, all the customer's responsibility. Publish to web creates a public link anyone can open with no sign-in, and those views do not appear in usage metrics. Export to Excel puts a copy outside the service that you have to track. A named seat with the Viewer role and row-level security lets each reader see only their own rows." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="pg-arrow" />
+
+        <path id="pg-e1" d={`M 160 ${mid} L 188 ${mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#pg-arrow)" />
+        <FNode x={10} y={mainY} w={150} h={mainH} label="Personal data" sub="customers, staff" />
+        <FNode x={190} y={mainY} w={200} h={mainH} label="Power BI service" sub="EU region, processor" />
+        <text x={290} y={mainY + mainH + 30} fontSize={9.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="middle">MICROSOFT'S PART ENDS HERE</text>
+
+        {rows.map((r, i) => (
+          <g key={i}>
+            <path id={`pg-f${i}`} d={`M 390 ${mid} C 410 ${mid}, 405 ${r.mid}, 430 ${r.mid}`} fill="none" stroke={r.stroke} strokeWidth={1.5} markerEnd="url(#pg-arrow)" />
+            <path id={`pg-g${i}`} d={`M 640 ${r.mid} L 678 ${r.mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#pg-arrow)" />
+            <FNode x={432} y={r.y} w={208} h={48} label={r.a} sub={r.as} stroke={r.stroke} />
+            <FNode x={680} y={r.y} w={190} h={48} label={r.b} sub={r.bs} stroke={r.stroke} />
+            {r.stroke === FK.AMBER ? amberTag(885, r.mid + 4, r.tag, 'start') : (
+              <text x={899} y={r.mid + 4} fontSize={10.5} letterSpacing={0.8} fill={FK.FLASH} fontFamily="var(--font-mono)" textAnchor="start">{r.tag.toUpperCase()}</text>
+            )}
+          </g>
+        ))}
+
+        <Dot path="pg-e1" dur={1.6} begin={0} />
+        <Dot path="pg-f0" dur={1.8} begin={1.2} color={FK.AMBER} />
+        <Dot path="pg-f1" dur={1.8} begin={1.2} color={FK.AMBER} />
+        <Dot path="pg-f2" dur={1.8} begin={1.2} />
+        <Dot path="pg-g0" dur={1.2} begin={2.6} color={FK.AMBER} />
+        <Dot path="pg-g1" dur={1.2} begin={2.6} color={FK.AMBER} />
+        <Dot path="pg-g2" dur={1.2} begin={2.6} />
+      </svg>
+    </FlowPanel>
+  )
+}
+
 /** The tide table is fitted once from stable inputs and published as one
  *  agreed edition. A KPI left to each team is recomputed from raw rows with
  *  each team's own rules. Same reading, two kinds of trust. */
@@ -1693,6 +1743,93 @@ export function ProcessorSealScope() {
   )
 }
 
+/** Post: "Can your team use ChatGPT with customer data?" One prompt with customer
+ *  data, three doors, three very different contract positions. */
+export function ChatgptDoors() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  return (
+    <FlowPanel
+      caption="The same prompt, three doors. A personal account has no data processing agreement and may train on the chat. A Business workspace has the agreement and no training by default, but any region choice covers storage only and OpenAI keeps a temporary copy in the US. An API project set to Europe adds in-region handling with zero retention, once OpenAI approves you for it."
+      minWidth={780}
+    >
+      <svg ref={ref} viewBox="0 0 940 340" role="img" aria-label="A prompt containing customer data can go through three doors. Personal account: no data processing agreement, training on by default, so you have handed personal data to a third party. Business workspace: agreement available and no training by default, but any storage region choice covers storage only and a temporary copy of prompts and responses is kept in the United States. API project set to Europe: agreement, in-region handling and zero data retention, once OpenAI has approved you for it." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="cd-arrow" />
+
+        <FNode x={15} y={116} w={190} h={54} label="Prompt with" sub="customer data" />
+
+        {/* top door: personal account */}
+        <path id="cd-a" d="M 205 143 C 225 100, 230 60, 255 54" fill="none" stroke={FK.AMBER} strokeWidth={1.5} markerEnd="url(#cd-arrow)" />
+        <path id="cd-a2" d="M 455 54 L 503 54" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#cd-arrow)" />
+        <FNode x={257} y={30} w={198} h={48} label="Personal account" sub="Free, Plus, Pro" stroke={FK.AMBER} />
+        <FNode x={505} y={30} w={350} h={48} label="No DPA, training on by default" sub="you handed data to a third party" stroke={FK.AMBER} />
+
+        {/* middle door: business workspace */}
+        <path id="cd-b" d="M 205 143 L 253 143" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#cd-arrow)" />
+        <path id="cd-b2" d="M 455 143 L 503 143" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#cd-arrow)" />
+        <FNode x={257} y={119} w={198} h={48} label="Business workspace" sub="chat interface" />
+        <FNode x={505} y={119} w={350} h={48} label="DPA, no training by default" sub="any region choice is storage only, US copy kept" />
+
+        {/* bottom door: API with EU project */}
+        <path id="cd-c" d="M 205 143 C 225 190, 230 245, 255 252" fill="none" stroke={FK.FLASH} strokeWidth={1.5} markerEnd="url(#cd-arrow)" />
+        <path id="cd-c2" d="M 455 252 L 503 252" fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#cd-arrow)" />
+        <FNode x={257} y={228} w={198} h={48} label="API, Europe project" sub="you build the product" stroke={FK.FLASH} />
+        <FNode x={505} y={228} w={350} h={48} label="DPA, in-region, zero retention" sub="once OpenAI approves you for it" stroke={FK.FLASH} />
+
+        <Dot path="cd-a" dur={1.6} begin={0} color={FK.AMBER} />
+        <Dot path="cd-a2" dur={1.4} begin={1.6} color={FK.AMBER} />
+        <Dot path="cd-b" dur={1.0} begin={0.3} />
+        <Dot path="cd-b2" dur={1.4} begin={1.3} />
+        <Dot path="cd-c" dur={1.6} begin={0} />
+        <Dot path="cd-c2" dur={1.4} begin={1.6} />
+      </svg>
+    </FlowPanel>
+  )
+}
+
+/** A prompt to Gemini on Vertex AI passes three settings you own before it is EU-resident and unretained. */
+export function VertexGdprGates() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const gates = [
+    { x: 205, label: 'Endpoint', sub: 'choose the EU one', flag: 'global: any location' },
+    { x: 415, label: 'Retention', sub: 'cache off, contract checked', flag: 'cache and abuse logs' },
+    { x: 625, label: 'Grounding', sub: 'no Google Search grounding', flag: 'search logs: 3 days' },
+  ]
+  const w = 170
+  const y = 40
+  const mid = y + 27
+  return (
+    <FlowPanel
+      caption="A signed agreement is only the start. A prompt to Gemini on Vertex AI passes three settings that are yours to get right: which endpoint it hits, what gets retained, and whether it touches Search grounding. Miss one and the prompt is processed or kept somewhere you did not plan for."
+      minWidth={780}
+    >
+      <svg ref={ref} viewBox="0 0 1020 190" role="img" aria-label="A prompt travels left to right through three gates: endpoint, retention and grounding. Under each gate an amber tag names what goes wrong: a global endpoint can process in any location, the cache and abuse logs can keep prompts, and Google Search grounding stores search logs for up to three days. The prompt ends at a green node: processed in the EU, nothing kept." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="vg-arrow" />
+        <path id="vg-e0" d={`M 150 ${mid} L ${gates[0].x - 3} ${mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#vg-arrow)" />
+        {gates.slice(0, -1).map((g, i) => (
+          <path key={i} id={`vg-e${i + 1}`} d={`M ${g.x + w} ${mid} L ${gates[i + 1].x - 3} ${mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#vg-arrow)" />
+        ))}
+        <path id="vg-e3" d={`M ${gates[2].x + w} ${mid} L 827 ${mid}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#vg-arrow)" />
+        <FNode x={20} y={y} w={130} h={54} label="Your prompt" sub="with personal data" />
+        {gates.map((g) => (
+          <g key={g.label}>
+            <FNode x={g.x} y={y} w={w} h={54} label={g.label} sub={g.sub} />
+            {drop(g.x + w / 2, y + 54, y + 90)}
+            {amberTag(g.x + w / 2, y + 94, g.flag)}
+          </g>
+        ))}
+        <FNode x={830} y={y} w={170} h={54} label="EU-processed, not kept" sub="the goal" stroke={FK.FLASH} />
+        <EdgeLabel x={178} y={y + 10} text="sent" />
+        <Dot path="vg-e0" dur={1.2} begin={0} />
+        <Dot path="vg-e1" dur={1.2} begin={1} />
+        <Dot path="vg-e2" dur={1.2} begin={2} />
+        <Dot path="vg-e3" dur={1.2} begin={3} />
+      </svg>
+    </FlowPanel>
+  )
+}
+
 /** Moving a BigQuery dataset by replication: the data travels the top lane
  *  under one name (replicate, promote, drop the old replica). Everything
  *  pinned to the old location stays behind and reaches the new location only
@@ -1708,7 +1845,7 @@ export function DatasetMoveSwitch() {
   ]
   return (
     <FlowPanel
-      caption="The data moves in three steps under one dataset name: add a replica in the EU, promote it to primary, drop the old US replica. Writes fail for the few seconds the switch takes. Scheduled queries, slot reservations, buckets behind external tables and policy tags do not follow the switch. They stay pinned to the old location until someone recreates them in the new one."
+      caption="The data moves in three steps under one dataset name: add a replica in the EU, promote it to primary, drop the old US replica. Writes fail while the switch runs, which is a few seconds if the replica has caught up. Scheduled queries, slot reservations, buckets behind external tables and policy tags do not follow the switch. They stay pinned to the old location until someone recreates them in the new one."
       minWidth={880}
     >
       <svg ref={ref} viewBox="0 0 1020 285" role="img" aria-label="Top lane, one dataset name from start to finish: a dataset in the US as writable primary is replicated to a read-only replica in the EU, the replica is promoted so the EU becomes the primary under the same name, and the US replica is dropped, leaving the dataset in the EU. An amber flag on the promote step says writes fail during the switch. Bottom lane in amber, pinned to the old location: scheduled queries, slot reservations, external table buckets and policy tags. One amber arrow leads from them to the EU dataset, labelled by hand." style={{ width: '100%', height: 'auto', display: 'block' }}>
