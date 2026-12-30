@@ -1,0 +1,170 @@
+export const meta = {
+  title: 'Five EU data and AI dates in 2027. Which ones are actually your job?',
+  date: '2026-12-30',
+  tags: ['eu ai act', 'data act', 'gdpr'],
+  lang: 'en',
+  summary: 'Five EU data and AI rules get a hard date in 2027: cloud switching fees end in January, cross-border GDPR cases get deadlines in April, older AI models must comply in August, old data contracts come into scope in September and the high-risk AI rules apply in December. Three of them are work for your vendors or the regulators. Here is the calendar, sorted by who has to act.',
+}
+
+import { YearAheadLandings } from '../../components/flows/blog/BlogFlows'
+
+Every December the law firms publish a "what to expect next year" list, and
+every list has the same problem. It is sorted by date. A 40-person company
+does not need the dates in order. It needs to know which ones mean work and
+which ones can be read once and filed.
+
+So here is 2027 for a small European data team, sorted the useful way: who
+has to do something.
+
+## Which EU data and AI rules get a date in 2027?
+
+Five, as the law stands on 30 December 2026.
+
+- **12 January.** Data Act: cloud switching charges end. Acts: your cloud
+  vendors.
+- **2 April.** GDPR Procedural Regulation: cross-border cases get
+  deadlines. Acts: the regulators.
+- **2 August.** AI Act: older general-purpose models must comply. Acts: the
+  model makers.
+- **12 September.** Data Act: unfair-terms rules reach older contracts.
+  Acts: both sides of the contract.
+- **2 December.** AI Act: Annex III high-risk rules apply. Acts: providers
+  and deployers.
+
+Three of the five ask nothing of you. Two might. This list covers data and
+AI rules only, so security and product laws are out of scope.
+
+<YearAheadLandings />
+
+## What happens on 12 January?
+
+Your cloud provider may no longer charge you for leaving. Article 29 of the
+Data Act has capped switching charges at the provider's direct costs since
+January 2024, and from 12 January 2027 the charge is zero, egress fees for
+the move included
+([Bundesnetzagentur](https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar_DataAct_ENG/S/switching-charge.html),
+[DataCenterDynamics](https://datacenterdynamics.com/en/news/cloud-switching-fees-to-be-prohibited-in-the-eu-from-january-2027)).
+
+The work is the vendor's. What you can do is read your contract for what
+the ban leaves alone: normal service fees, early termination penalties on a
+fixed term, and the cost of the rebuild itself. I went through that list in
+[the cloud exit post](/work/2026-11-cloud-exit-data-act).
+
+## What changes on 2 April?
+
+Cross-border GDPR complaints get a clock. Regulation (EU) 2025/2518, the
+GDPR Procedural Regulation, entered into force on 1 January 2026 and
+applies to cross-border complaints lodged and investigations opened from
+2 April 2027. The lead authority should reach a draft decision within 15
+months, extendable once by 12 months for complex cases, and simpler cases
+within about 12 months
+([eucrim](https://eucrim.eu/news/new-regulation-speeds-up-handling-of-cross-border-gdpr-complaints/),
+[Arthur Cox](https://www.arthurcox.com/knowledge/cross-border-processing-complaints/)).
+
+It changes procedure, not your duties. Nothing in your GDPR paperwork needs
+editing. The honest effect for a small company is indirect: a complaint
+about a vendor based in another member state should no longer sit for
+years, and neither should one about you.
+
+## What does 2 August mean if you only use AI models?
+
+Nothing to file, one thing to ask for. The AI Act's rules for providers of
+general-purpose AI models have applied since 2 August 2025, but models that
+were already on the market before that date got until 2 August 2027 under
+Article 111(3)
+([Article 111](https://artificialintelligenceact.eu/article/111/),
+[Commission FAQ](https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-gpai-providers)).
+
+From that day the grace period is gone for every model, old or new. If your
+product is built on an older model, this is when its maker owes you the
+same documentation as for a new one: what the model can and cannot do, so
+you can meet your own obligations. If the vendor cannot send it in August,
+that tells you something about the vendor.
+
+## Which old contracts come into scope on 12 September?
+
+Long-running data contracts signed before the Data Act applied. Chapter IV
+of the Data Act makes unfair terms about data access and use non-binding
+when one business imposed them on another without negotiation. It has
+covered contracts concluded after 12 September 2025. From 12 September 2027
+it also covers older ones, if they run for an indefinite period or expire
+on or after 11 January 2034
+([Bundesnetzagentur](https://bundesnetzagentur.de/EN/Areas/Digitalisation/DataAct/background/2-contract/start.html),
+[Maples](https://maples.com/knowledge/the-eu-data-acts-unfair-terms-rules-a-practical-overview)).
+
+This is the first date that can be your job, and it cuts both ways.
+
+- **Terms you accepted.** An evergreen platform or supplier agreement that
+  locks up data you generate, or caps the other side's liability to nearly
+  nothing, may stop being enforceable on that point.
+- **Terms you wrote.** If your own standard terms give customers no say
+  over the data they produce in your product, the same test now applies to
+  your older open-ended contracts.
+
+Twenty minutes with the contract folder in the summer is enough to know
+whether you have any.
+
+## Is 2 December your deadline?
+
+Only if you build or use AI in an Annex III area: hiring, credit scoring,
+insurance pricing, education, access to essential services and a few more.
+The Digital Omnibus moved those obligations from August 2026 to 2 December
+2027
+([Gibson Dunn](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/)).
+AI inside regulated products follows on 2 August 2028.
+
+If that is you, 2027 is the working year, not the waiting year. Risk
+management, logging, human oversight and documentation do not get built in
+November. The Commission's guidelines on what counts as high-risk were
+published as a draft in May 2026, and I found no adoption notice for the
+final text as of today, so sort yourself with the two questions in
+[consultant or checklist](/work/2026-12-ai-act-consultant-or-checklist)
+and reread when the final version lands.
+
+If that is not you, the things that already apply are still the whole
+list: transparency marking, AI literacy and the prohibitions, all covered in
+[the deadlines post](/work/2026-08-ai-act-deadlines-moved).
+
+## What is still missing a date?
+
+Two files, and both matter more to a data team than some of the dated ones.
+
+**The record of processing exemption.** The Council adopted Omnibus IV on
+11 December 2026. It lifts the Article 30 record-keeping duty for
+organisations under 1,000 employees unless the processing is high risk. It
+enters into force twenty days after publication in the Official Journal,
+and I could not confirm a publication date as of 30 December
+([Taylor Wessing](https://www.taylorwessing.com/en/insights-and-events/insights/2026/12/omnibus-iv),
+[A&O Shearman](https://www.aoshearman.com/en/insights/ao-shearman-on-data/eu-omnibus-iv-is-adopted)).
+Until then the current 250-employee rule stands. My advice has not changed:
+[keep the map anyway](/work/2026-12-gdpr-record-of-processing-exemption).
+
+**The bigger GDPR and Data Act rewrite.** The data half of the Digital
+Omnibus, including the pseudonymised data change, is still a proposal. The
+Council agreed its position in October 2026 and the Parliament has not
+adopted one
+([Captain Compliance](https://captaincompliance.com/education/eu-digital-omnibus-regulatory-simplification-2027-outlook/)).
+It could also adjust the Data Act's contract rules above, so the September
+entry is the one I would recheck in spring. Do not plan around a draft.
+
+## What should a small company put in its own calendar?
+
+Three reminders cover it.
+
+1. **January.** Ask your cloud vendor for its switching terms in writing.
+   Five minutes, and it is free now.
+2. **June.** Pull every data-related contract older than September 2025
+   that has no end date. Read the clauses on who may use the data and who
+   pays when it goes wrong.
+3. **Now, if Annex III applies.** Start the high-risk work. Everyone else:
+   set one reminder for the final classification guidelines and stop there.
+
+Most of 2027's dates are other people's homework. The trick is knowing
+which two are not.
+
+[Book a free intake call.](https://calendar.app.google/F5mvmg12xMpF73fw6) Ask
+me anything about which of these dates touch your data stack or your AI
+features. You will leave the 30 minutes with an answer or a clear next
+step. If there is real work behind one of them,
+[the AI governance & LLMOps page](/services/ai-governance-llmops) shows what
+that looks like.

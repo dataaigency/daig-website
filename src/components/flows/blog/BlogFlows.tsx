@@ -1883,3 +1883,55 @@ export function DatasetMoveSwitch() {
     </FlowPanel>
   )
 }
+
+/** 2027 as one axis: five dated EU rules, each dropping onto whoever has to
+ *  act. Three land on vendors or regulators, two can land on the reader. */
+export function YearAheadLandings() {
+  const ref = useRef<SVGSVGElement>(null)
+  useFlowPause(ref)
+  const x0 = 30
+  const span = 960
+  const axisY = 58
+  const nodeY = 112
+  const w = 188
+  const h = 52
+  const stops = [
+    { day: 11, date: '12 Jan', x: 10, label: 'Switching fees end', sub: "your cloud vendor's job", yours: '' },
+    { day: 91, date: '2 Apr', x: 213, label: 'GDPR cases get clocks', sub: "the regulators' job", yours: '' },
+    { day: 213, date: '2 Aug', x: 416, label: 'Older AI models comply', sub: "the model maker's job", yours: '' },
+    { day: 254, date: '12 Sep', x: 619, label: 'Old data contracts in scope', sub: 'both sides of the contract', yours: 'check old contracts' },
+    { day: 335, date: '2 Dec', x: 822, label: 'High-risk AI rules apply', sub: 'providers and deployers', yours: 'yours, if annex iii' },
+  ].map((s) => ({ ...s, mx: Math.round(x0 + (span * s.day) / 365), cx: s.x + w / 2 }))
+  return (
+    <FlowPanel
+      caption="Five EU data and AI dates in 2027, placed where they fall in the year. Three of them are work for your vendors or for the regulators and ask nothing of you. Two can land on your own desk: the Data Act's unfair-terms rules reaching older contracts in September, and the high-risk AI rules in December if you work in an Annex III area."
+      minWidth={900}
+    >
+      <svg ref={ref} viewBox="0 0 1020 232" role="img" aria-label="A horizontal axis for the year 2027 with five dates marked: 12 January, 2 April, 2 August, 12 September and 2 December. Each date drops to a box naming the rule and who has to act. Switching fees ending is the cloud vendor's job, GDPR case deadlines are the regulators' job, and older AI models complying is the model maker's job; all three are tagged nothing to file. Old data contracts coming into scope is tagged check old contracts, and the high-risk AI rules are tagged yours, if Annex III." style={{ width: '100%', height: 'auto', display: 'block' }}>
+        <ArrowDefs id="ya-arrow" />
+        <text x={10} y={16} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)">2027, JANUARY TO DECEMBER</text>
+        <path id="ya-axis" d={`M ${x0} ${axisY} L ${x0 + span} ${axisY}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#ya-arrow)" />
+        {Array.from({ length: 12 }, (_, m) => (
+          <line key={m} x1={x0 + (span * m) / 12} y1={axisY - 4} x2={x0 + (span * m) / 12} y2={axisY + 4} stroke={FK.NODE_STROKE} strokeWidth={1.2} />
+        ))}
+
+        {stops.map((s, i) => (
+          <g key={s.date}>
+            <text x={s.mx} y={40} fontSize={10.5} letterSpacing={0.8} fill={s.yours ? FK.AMBER : FK.TEXT} fontFamily="var(--font-mono)" textAnchor="middle">{s.date.toUpperCase()}</text>
+            <path id={`ya-d${i}`} d={`M ${s.mx} ${axisY + 5} C ${s.mx} ${axisY + 34}, ${s.cx} ${nodeY - 34}, ${s.cx} ${nodeY - 2}`} fill="none" stroke={FK.EDGE} strokeWidth={1.5} markerEnd="url(#ya-arrow)" />
+            <circle cx={s.mx} cy={axisY} r={4.5} fill={FK.NAVY} stroke={s.yours ? FK.AMBER : FK.SUB} strokeWidth={1.5} />
+            <FNode x={s.x} y={nodeY} w={w} h={h} label={s.label} sub={s.sub} stroke={s.yours ? FK.AMBER : FK.NODE_STROKE} />
+            {drop(s.cx, nodeY + h, nodeY + h + 22)}
+            {s.yours
+              ? amberTag(s.cx, nodeY + h + 26, s.yours)
+              : <text x={s.cx} y={nodeY + h + 42} fontSize={10.5} letterSpacing={0.8} fill={FK.SUB} fontFamily="var(--font-mono)" textAnchor="middle">NOTHING TO FILE</text>}
+          </g>
+        ))}
+
+        <Dot path="ya-axis" dur={7} begin={0} />
+        <Dot path="ya-d3" dur={1.6} begin={4.6} color={FK.AMBER} />
+        <Dot path="ya-d4" dur={1.6} begin={6.1} color={FK.AMBER} />
+      </svg>
+    </FlowPanel>
+  )
+}
